@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAR-FAB VILLA MONTES | Sistema Integral</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Share+Tech+Mono&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+:root {
+--coyote: #8B7D6B; --rescue-orange: #ff5f1f; --tactical-green: #3a4b2c;
+--guindo: #58181F; --black: #0f1012; --panel-bg: #1a1b1e;
+--text-main: #e0e0e0; --text-muted: #888; --border: #333;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+body {
+background-color: var(--black);
+background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+background-size: 30px 30px;
+font-family: 'Rajdhani', sans-serif; color: var(--text-main);
+height: 100vh; overflow: hidden; display: flex;
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: var(--coyote); border-radius: 4px; }
+.login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--black); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.login-box { background: var(--panel-bg); border: 1px solid var(--coyote); padding: 40px; width: 400px; text-align: center; }
+.login-box h2 { color: var(--coyote); margin-bottom: 5px; font-family: 'Black Ops One', cursive; }
+.login-box p { color: var(--rescue-orange); font-family: 'Share Tech Mono', monospace; margin-bottom: 30px; font-size: 0.85rem; }
+.sidebar { width: 280px; background: var(--panel-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; height: 100%; transition: 0.3s; z-index: 100; }
+.brand-area { padding: 20px; text-align: center; border-bottom: 1px solid var(--border); background: linear-gradient(to bottom, #222, #1a1b1e); }
+.logo-placeholder { width: 80px; height: 80px; background: #000; border: 2px solid var(--coyote); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+.brand-title { font-family: 'Black Ops One', cursive; color: var(--coyote); font-size: 1.4rem; }
+.brand-subtitle { font-family: 'Share Tech Mono', monospace; color: var(--rescue-orange); font-size: 0.7rem; margin-top: 5px; }
+.nav-menu { flex: 1; overflow-y: auto; padding: 10px 0; }
+.nav-item { border-bottom: 1px solid rgba(255,255,255,0.05); }
+.nav-link { display: flex; align-items: center; padding: 15px 20px; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: 0.2s; font-weight: 700; font-size: 1.1rem; position: relative; }
+.nav-link i { width: 30px; font-size: 1.2rem; }
+.nav-link:hover, .nav-link.active { background: rgba(139,125,107,0.1); color: var(--coyote); border-left: 4px solid var(--rescue-orange); }
+.nav-badge { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: var(--rescue-orange); color: #000; font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 10px; min-width: 22px; text-align: center; animation: pulseBadge 2s infinite; }
+@keyframes pulseBadge { 0%, 100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-50%) scale(1.15); } }
+.submenu { background: #111; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+.nav-item.open .submenu { max-height: 600px; }
+.submenu a { display: block; padding: 10px 20px 10px 50px; color: #666; text-decoration: none; font-size: 0.95rem; }
+.submenu a:hover { color: var(--text-main); background: rgba(255,255,255,0.02); }
+.main-content { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.top-bar { height: 60px; background: var(--panel-bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+.page-title { font-family: 'Share Tech Mono', monospace; font-size: 1.2rem; color: var(--coyote); text-transform: uppercase; }
+.user-profile { display: flex; align-items: center; gap: 15px; }
+.status-badge { font-size: 0.8rem; background: rgba(58,75,44,0.2); color: var(--tactical-green); border: 1px solid var(--tactical-green); padding: 2px 8px; border-radius: 4px; }
+.user-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--coyote); background: #000; overflow: hidden; cursor: pointer; }
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.content-scroll { flex: 1; overflow-y: auto; padding: 30px; }
+.profile-hero { background: var(--panel-bg); border: 1px solid var(--border); border-top: 4px solid var(--rescue-orange); padding: 30px; margin-bottom: 30px; display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center; }
+.profile-hero-photo { width: 180px; height: 180px; border-radius: 50%; border: 4px solid var(--coyote); overflow: hidden; background: #000; cursor: pointer; transition: all 0.3s; }
+.profile-hero-photo:hover { border-color: var(--rescue-orange); transform: scale(1.02); }
+.profile-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.profile-hero-info h2 { font-family: 'Black Ops One', cursive; color: var(--coyote); font-size: 2rem; margin-bottom: 8px; }
+.role-badge { display: inline-block; background: var(--rescue-orange); color: #000; padding: 4px 12px; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; }
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 15px; }
+.info-item { font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; }
+.info-item span { color: var(--coyote); display: block; font-size: 0.7rem; }
+.info-item strong { color: var(--text-main); }
+.profile-motto { margin-top: 15px; padding-left: 15px; border-left: 3px solid var(--rescue-orange); font-style: italic; color: var(--rescue-orange); font-family: 'Share Tech Mono', monospace; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.stat-card { background: var(--panel-bg); border: 1px solid var(--border); padding: 20px; position: relative; cursor: pointer; transition: all 0.3s; }
+.stat-card:hover { transform: translateY(-5px); border-color: var(--coyote); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--coyote); }
+.stat-card.inventario::before { background: var(--rescue-orange); }
+.stat-card.inventario:hover { border-color: var(--rescue-orange); }
+.stat-card.comms::before { background: #2196f3; }
+.stat-card.comms:hover { border-color: #2196f3; }
+.stat-value { font-family: 'Black Ops One', cursive; font-size: 2.5rem; color: var(--text-main); margin: 10px 0; }
+.stat-label { font-family: 'Share Tech Mono', monospace; color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; }
+.data-panel { background: var(--panel-bg); border: 1px solid var(--border); margin-bottom: 30px; }
+.panel-header { padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); flex-wrap: wrap; gap: 10px; }
+.panel-title { font-weight: 700; color: var(--coyote); text-transform: uppercase; }
+.btn-action { background: var(--tactical-green); color: white; border: none; padding: 8px 15px; font-family: 'Rajdhani', sans-serif; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: 0.2s; margin: 2px; }
+.btn-action:hover { background: #4a5f38; }
+.btn-orange { background: var(--rescue-orange); color: #000; }
+.btn-danger { background: var(--guindo); color: #fff; }
+.btn-inventario { background: linear-gradient(135deg, var(--rescue-orange), #ff8c42); color: #000; padding: 12px 20px; font-size: 0.95rem; }
+.btn-inventario:hover { background: linear-gradient(135deg, #ff8c42, var(--rescue-orange)); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,95,31,0.4); }
+.btn-hv { background: linear-gradient(135deg, var(--coyote), #a09080); color: #000; padding: 10px 18px; font-size: 0.85rem; }
+.btn-hv:hover { background: linear-gradient(135deg, #a09080, var(--coyote)); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(139,125,107,0.4); }
+.btn-comms { background: linear-gradient(135deg, #1976d2, #2196f3); color: white; padding: 10px 18px; font-size: 0.85rem; }
+.btn-comms:hover { background: linear-gradient(135deg, #2196f3, #1976d2); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(33,150,243,0.4); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 15px 20px; background: #111; color: var(--text-muted); font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+td { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-main); }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.badge-status { padding: 4px 8px; border-radius: 2px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+.bg-active { background: rgba(58,75,44,0.3); color: #8bc34a; border: 1px solid #3a4b2c; }
+.bg-inactive { background: rgba(88,24,31,0.3); color: #ef5350; border: 1px solid #58181F; }
+.bg-warning { background: rgba(255,193,7,0.2); color: #ffc107; border: 1px solid #ffc107; }
+.bg-info { background: rgba(33,150,243,0.2); color: #64b5f6; border: 1px solid #2196f3; }
+.bg-danger { background: rgba(244,67,54,0.2); color: #ef5350; border: 1px solid #f44336; }
+.bg-admin { background: rgba(255,95,31,0.2); color: var(--rescue-orange); border: 1px solid var(--rescue-orange); }
+.bg-cuadro { background: rgba(139,125,107,0.2); color: var(--coyote); border: 1px solid var(--coyote); }
+.bg-rescatista { background: rgba(58,75,44,0.3); color: #8bc34a; border: 1px solid #3a4b2c; }
+.bg-alumno { background: rgba(33,150,243,0.2); color: #64b5f6; border: 1px solid #2196f3; }
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.85); z-index: 200; display: none; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal-content { background: var(--panel-bg); width: 95%; max-width: 1200px; border: 1px solid var(--coyote); max-height: 92vh; overflow-y: auto; }
+.modal-header { background: var(--coyote); color: #000; padding: 15px 20px; font-weight: bold; display: flex; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 30px; }
+.input-group label { display: block; font-family: 'Share Tech Mono', monospace; color: var(--coyote); font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; }
+.tactical-input { width: 100%; background: #0f1012; border: 1px solid #333; border-left: 3px solid #333; color: white; padding: 10px; font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
+.tactical-input:focus { border-left-color: var(--rescue-orange); background: #151515; }
+.full-width { grid-column: span 2; }
+.inv-filters { display: flex; gap: 10px; flex-wrap: wrap; padding: 20px; background: rgba(0,0,0,0.2); border-bottom: 1px solid var(--border); }
+.inv-filter-group { display: flex; align-items: center; gap: 8px; }
+.inv-filter-group label { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--coyote); text-transform: uppercase; }
+.inv-filter-group select, .inv-filter-group input { background: #0f1012; border: 1px solid #333; color: white; padding: 8px 12px; font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; }
+.inv-item-img { width: 50px; height: 50px; background: #000; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.inv-item-img i { font-size: 1.5rem; color: var(--coyote); }
+.inv-quantity { font-family: 'Black Ops One', cursive; font-size: 1.3rem; color: var(--rescue-orange); }
+.inv-detail-header { background: linear-gradient(135deg, #111 0%, #1a1b1e 100%); padding: 30px; border-bottom: 2px solid var(--rescue-orange); display: grid; grid-template-columns: 200px 1fr; gap: 30px; align-items: center; }
+.inv-detail-img { width: 200px; height: 200px; background: #000; border: 3px solid var(--coyote); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.inv-detail-img i { font-size: 5rem; color: var(--coyote); }
+.inv-detail-info h1 { font-family: 'Black Ops One', cursive; color: var(--coyote); font-size: 2rem; margin-bottom: 10px; }
+.inv-detail-info .inv-code { font-family: 'Share Tech Mono', monospace; color: var(--rescue-orange); font-size: 1.1rem; margin-bottom: 15px; }
+.inv-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.inv-detail-item { font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; }
+.inv-detail-item span { color: var(--coyote); display: block; font-size: 0.7rem; }
+.inv-detail-item strong { color: var(--text-main); }
+.maintenance-entry { background: rgba(0,0,0,0.3); border-left: 3px solid var(--tactical-green); padding: 12px 15px; margin-bottom: 10px; }
+.maintenance-entry .m-date { font-family: 'Share Tech Mono', monospace; color: var(--rescue-orange); font-size: 0.85rem; }
+.maintenance-entry .m-desc { color: var(--text-main); margin-top: 5px; }
+.maintenance-entry .m-resp { font-size: 0.8rem; color: var(--text-muted); margin-top: 5px; }
+.esp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.esp-card { background: var(--panel-bg); border: 1px solid var(--border); padding: 20px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+.esp-card:hover { transform: translateY(-5px); border-color: var(--rescue-orange); box-shadow: 0 10px 25px rgba(255,95,31,0.2); }
+.esp-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--rescue-orange); }
+.esp-icon { width: 60px; height: 60px; background: var(--rescue-orange); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+.esp-icon i { color: #000; font-size: 1.8rem; }
+.esp-name { font-family: 'Black Ops One', cursive; color: var(--coyote); font-size: 1.1rem; margin-bottom: 8px; }
+.esp-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 15px; }
+.esp-stats { display: flex; gap: 15px; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; }
+.esp-stats span { display: flex; align-items: center; gap: 5px; }
+.esp-stats i { color: var(--rescue-orange); }
+.esp-modal-tabs { display: flex; gap: 5px; padding: 20px 30px 0; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+.esp-tab { padding: 12px 20px; background: transparent; border: none; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; text-transform: uppercase; border-bottom: 3px solid transparent; transition: all 0.3s; }
+.esp-tab:hover { color: var(--coyote); }
+.esp-tab.active { color: var(--rescue-orange); border-bottom-color: var(--rescue-orange); }
+.esp-tab-content { display: none; padding: 30px; animation: fadeIn 0.4s; }
+.esp-tab-content.active { display: block; }
+.esp-section-title { font-family: 'Black Ops One', cursive; color: var(--coyote); font-size: 1.3rem; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.esp-section-title i { color: var(--rescue-orange); }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 15px; }
+.media-item { position: relative; background: #000; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; aspect-ratio: 1; }
+.media-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.media-item:hover img { transform: scale(1.1); }
+.media-item .remove-btn { position: absolute; top: 5px; right: 5px; background: var(--guindo); color: white; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 0.8rem; }
+.file-list { margin-top: 15px; }
+.file-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-left: 3px solid var(--tactical-green); margin-bottom: 10px; }
+.file-item-info { display: flex; align-items: center; gap: 12px; flex: 1; }
+.file-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: white; }
+.file-icon.pdf { background: #dc2626; }
+.file-icon.word { background: #2563eb; }
+.file-icon.video { background: #7c3aed; }
+.file-icon.audio { background: #ea580c; }
+.file-icon.image { background: #059669; }
+.file-icon.default { background: var(--coyote); }
+.file-name { font-weight: 600; color: var(--text-main); font-size: 0.95rem; }
+.file-meta { font-size: 0.75rem; color: var(--text-muted); font-family: 'Share Tech Mono', monospace; }
+.video-player, .audio-player { background: #000; border: 2px solid var(--border); border-radius: 8px; padding: 20px; margin: 15px 0; text-align: center; }
+.video-player video, .audio-player audio { max-width: 100%; max-height: 400px; }
+.audio-player i { font-size: 4rem; color: var(--rescue-orange); margin-bottom: 15px; }
+.upload-btn { background: var(--tactical-green); color: white; border: none; padding: 10px 15px; font-family: 'Rajdhani', sans-serif; font-weight: 700; cursor: pointer; text-transform: uppercase; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+.upload-btn:hover { background: #4a5f38; transform: translateY(-2px); }
+.hv-header { background: linear-gradient(135deg, #111 0%, #1a1b1e 100%); padding: 30px; border-bottom: 2px solid var(--rescue-orange); display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: center; }
+.hv-photo-container { position: relative; }
+.hv-photo { width: 200px; height: 200px; border-radius: 50%; border: 4px solid var(--coyote); overflow: hidden; background: #000; cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+.hv-photo:hover { border-color: var(--rescue-orange); transform: scale(1.03); }
+.hv-photo img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1); }
+.hv-photo-overlay { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: var(--rescue-orange); color: #000; padding: 5px 12px; font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; font-weight: bold; border-radius: 3px; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.hv-photo-container:hover .hv-photo-overlay { opacity: 1; }
+.hv-info h1 { font-family: 'Black Ops One', cursive; color: var(--coyote); font-size: 2.2rem; margin-bottom: 8px; letter-spacing: 1px; }
+.hv-info .hv-level { display: inline-block; background: var(--rescue-orange); color: #000; padding: 5px 15px; font-family: 'Share Tech Mono', monospace; font-weight: bold; margin-bottom: 15px; clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
+.hv-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 15px; }
+.hv-info-item { font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; }
+.hv-info-item span { color: var(--coyote); display: block; font-size: 0.7rem; margin-bottom: 2px; }
+.hv-info-item strong { color: var(--text-main); }
+.hv-body { padding: 30px; }
+.hv-tabs { display: flex; gap: 5px; margin-bottom: 25px; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+.hv-tab { padding: 12px 20px; background: transparent; border: none; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; text-transform: uppercase; border-bottom: 3px solid transparent; transition: all 0.3s; }
+.hv-tab:hover { color: var(--coyote); }
+.hv-tab.active { color: var(--rescue-orange); border-bottom-color: var(--rescue-orange); }
+.hv-tab-content { display: none; animation: fadeIn 0.4s; }
+.hv-tab-content.active { display: block; }
+.hv-field { margin-bottom: 15px; }
+.hv-field label { display: block; font-family: 'Share Tech Mono', monospace; color: var(--coyote); font-size: 0.8rem; margin-bottom: 5px; text-transform: uppercase; }
+.hv-field input, .hv-field textarea, .hv-field select { width: 100%; background: #0f1012; border: 1px solid #333; border-left: 3px solid #333; color: white; padding: 10px; font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
+.hv-field input:focus, .hv-field textarea:focus, .hv-field select:focus { border-left-color: var(--rescue-orange); background: #151515; outline: none; }
+.hv-field textarea { resize: vertical; min-height: 80px; }
+.hv-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 15px; }
+.hv-gallery-item { position: relative; aspect-ratio: 1; background: #000; border: 1px solid var(--border); overflow: hidden; }
+.hv-gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.hv-gallery-item:hover img { transform: scale(1.1); }
+.hv-gallery-item .remove-btn { position: absolute; top: 5px; right: 5px; background: var(--guindo); color: white; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 0.8rem; }
+.hv-timeline { position: relative; padding-left: 30px; }
+.hv-timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--coyote); }
+.hv-timeline-item { position: relative; margin-bottom: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-left: 3px solid var(--rescue-orange); }
+.hv-timeline-item::before { content: ''; position: absolute; left: -26px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--rescue-orange); border: 2px solid var(--black); }
+.hv-timeline-date { font-family: 'Share Tech Mono', monospace; color: var(--rescue-orange); font-size: 0.85rem; margin-bottom: 5px; }
+.hv-timeline-title { font-weight: 700; color: var(--text-main); margin-bottom: 5px; }
+.hv-timeline-desc { color: var(--text-muted); font-size: 0.9rem; }
+.hv-actions { padding: 20px 30px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: rgba(0,0,0,0.3); position: sticky; bottom: 0; }
+.photo-upload-container { grid-column: span 2; text-align: center; padding: 20px; background: rgba(0,0,0,0.2); border: 1px dashed var(--border); border-radius: 8px; }
+.photo-preview { width: 150px; height: 150px; border-radius: 50%; border: 3px solid var(--coyote); overflow: hidden; margin: 0 auto 15px; background: #000; cursor: pointer; transition: all 0.3s; }
+.photo-preview:hover { border-color: var(--rescue-orange); transform: scale(1.05); }
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.user-card { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-left: 4px solid var(--coyote); padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.user-card-info { display: flex; align-items: center; gap: 15px; }
+.user-card-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--coyote); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #000; }
+.user-card-details h4 { color: var(--text-main); font-size: 1.1rem; margin-bottom: 4px; }
+.user-card-details p { color: var(--text-muted); font-size: 0.85rem; font-family: 'Share Tech Mono', monospace; }
+.hidden { display: none !important; }
+.section-view { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* COMUNICACIONES */
+.comms-container { display: grid; grid-template-columns: 320px 1fr; gap: 20px; height: calc(100vh - 180px); }
+.comms-sidebar { background: var(--panel-bg); border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+.comms-sidebar-header { padding: 15px; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--border); }
+.comms-sidebar-header h3 { color: var(--coyote); font-family: 'Black Ops One', cursive; font-size: 1.1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.comms-sidebar-header h3 i { color: var(--rescue-orange); }
+.comms-search { width: 100%; background: #0f1012; border: 1px solid #333; color: white; padding: 8px 12px; font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; }
+.comms-tabs { display: flex; background: #111; border-bottom: 1px solid var(--border); }
+.comms-tab { flex: 1; padding: 10px; background: transparent; border: none; color: var(--text-muted); font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-transform: uppercase; border-bottom: 2px solid transparent; transition: all 0.3s; }
+.comms-tab:hover { color: var(--coyote); }
+.comms-tab.active { color: var(--rescue-orange); border-bottom-color: var(--rescue-orange); background: rgba(255,95,31,0.05); }
+.comms-list { flex: 1; overflow-y: auto; }
+.comms-item { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: all 0.2s; display: flex; gap: 12px; align-items: center; position: relative; }
+.comms-item:hover { background: rgba(139,125,107,0.08); }
+.comms-item.active { background: rgba(255,95,31,0.1); border-left: 3px solid var(--rescue-orange); }
+.comms-item-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--coyote); display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; font-size: 1.1rem; flex-shrink: 0; overflow: hidden; }
+.comms-item-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.comms-item-avatar.group { background: linear-gradient(135deg, #1976d2, #2196f3); color: white; }
+.comms-item-avatar.announcement { background: linear-gradient(135deg, var(--rescue-orange), #ff8c42); color: #000; }
+.comms-item-info { flex: 1; min-width: 0; }
+.comms-item-name { color: var(--text-main); font-weight: 700; font-size: 0.95rem; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; }
+.comms-item-time { color: var(--text-muted); font-size: 0.7rem; font-family: 'Share Tech Mono', monospace; }
+.comms-item-preview { color: var(--text-muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.comms-unread { background: var(--rescue-orange); color: #000; font-size: 0.65rem; font-weight: bold; padding: 2px 6px; border-radius: 8px; min-width: 18px; text-align: center; }
+.comms-main { background: var(--panel-bg); border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+.comms-main-header { padding: 15px 20px; background: rgba(0,0,0,0.3); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.comms-main-header-info { display: flex; align-items: center; gap: 12px; }
+.comms-main-header-info h3 { color: var(--coyote); font-family: 'Black Ops One', cursive; font-size: 1.2rem; }
+.comms-main-header-info p { color: var(--text-muted); font-size: 0.8rem; font-family: 'Share Tech Mono', monospace; }
+.comms-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px); background-size: 100% 30px; }
+.comms-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); text-align: center; padding: 40px; }
+.comms-empty i { font-size: 4rem; color: var(--coyote); margin-bottom: 20px; opacity: 0.5; }
+.comms-empty h3 { color: var(--coyote); font-family: 'Black Ops One', cursive; margin-bottom: 10px; }
+.msg-bubble { max-width: 70%; padding: 10px 15px; border-radius: 12px; position: relative; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.msg-bubble.sent { align-self: flex-end; background: linear-gradient(135deg, var(--rescue-orange), #ff8c42); color: #000; border-bottom-right-radius: 4px; }
+.msg-bubble.received { align-self: flex-start; background: #2a2b2e; color: var(--text-main); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.msg-bubble.announcement { align-self: center; background: linear-gradient(135deg, rgba(255,95,31,0.15), rgba(255,95,31,0.05)); border: 1px solid var(--rescue-orange); color: var(--text-main); max-width: 85%; text-align: center; }
+.msg-sender { font-size: 0.75rem; font-weight: 700; color: var(--coyote); margin-bottom: 3px; font-family: 'Share Tech Mono', monospace; }
+.msg-bubble.sent .msg-sender { color: rgba(0,0,0,0.7); }
+.msg-bubble.announcement .msg-sender { color: var(--rescue-orange); font-size: 0.85rem; }
+.msg-text { font-size: 0.95rem; line-height: 1.4; word-wrap: break-word; }
+.msg-time { font-size: 0.65rem; color: rgba(255,255,255,0.5); margin-top: 4px; text-align: right; font-family: 'Share Tech Mono', monospace; }
+.msg-bubble.sent .msg-time { color: rgba(0,0,0,0.6); }
+.msg-bubble.announcement .msg-time { color: var(--text-muted); }
+.msg-bubble.announcement .msg-title { font-family: 'Black Ops One', cursive; color: var(--rescue-orange); font-size: 1rem; margin-bottom: 5px; }
+.comms-input-area { padding: 15px 20px; background: rgba(0,0,0,0.3); border-top: 1px solid var(--border); display: flex; gap: 10px; align-items: center; }
+.comms-input { flex: 1; background: #0f1012; border: 1px solid #333; border-left: 3px solid var(--coyote); color: white; padding: 12px 15px; font-family: 'Rajdhani', sans-serif; font-size: 1rem; resize: none; max-height: 100px; }
+.comms-input:focus { border-left-color: var(--rescue-orange); background: #151515; }
+.comms-send-btn { background: var(--rescue-orange); color: #000; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+.comms-send-btn:hover { background: #ff8c42; transform: scale(1.05); }
+.comms-send-btn:disabled { background: #333; cursor: not-allowed; }
+.online-indicator { width: 10px; height: 10px; border-radius: 50%; background: #8bc34a; display: inline-block; margin-right: 5px; box-shadow: 0 0 8px #8bc34a; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.new-msg-notification { position: fixed; top: 80px; right: 30px; background: var(--panel-bg); border: 1px solid var(--rescue-orange); border-left: 4px solid var(--rescue-orange); padding: 15px 20px; z-index: 300; max-width: 350px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideInRight 0.4s ease; }
+@keyframes slideInRight { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.new-msg-notification h4 { color: var(--rescue-orange); font-family: 'Black Ops One', cursive; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
+.new-msg-notification p { color: var(--text-main); font-size: 0.9rem; }
+.new-msg-notification .notif-time { color: var(--text-muted); font-size: 0.75rem; font-family: 'Share Tech Mono', monospace; margin-top: 5px; }
+
+@media (max-width: 900px) {
+.sidebar { position: fixed; left: -280px; height: 100%; }
+.sidebar.active { left: 0; }
+.form-grid, .profile-hero, .inv-detail-header, .hv-header { grid-template-columns: 1fr; }
+.menu-toggle { display: block !important; }
+.comms-container { grid-template-columns: 1fr; height: auto; }
+.comms-sidebar { max-height: 300px; }
+}
+.menu-toggle { display: none; background: none; border: none; color: var(--coyote); font-size: 1.5rem; cursor: pointer; margin-right: 15px; }
+</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="loginScreen" class="login-screen">
+<div class="login-box">
+<div class="logo-placeholder" style="margin-bottom: 20px;"><i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--coyote);"></i></div>
+<h2>SAR-FAB VILLA MONTES</h2>
+<p>«PARA QUE OTROS PUEDAN VIVIR»</p>
+<div style="text-align: left; margin-bottom: 20px;">
+<label style="display:block; color:#666; font-size:0.8rem; margin-bottom:5px;">USUARIO</label>
+<input type="text" id="loginUser" class="tactical-input" placeholder="admin">
+</div>
+<div style="text-align: left; margin-bottom: 30px;">
+<label style="display:block; color:#666; font-size:0.8rem; margin-bottom:5px;">CONTRASEÑA</label>
+<input type="password" id="loginPass" class="tactical-input" placeholder="••••••••">
+</div>
+<button onclick="handleLogin()" class="btn-action btn-orange" style="width: 100%; padding: 15px;">INICIAR SESIÓN</button>
+<div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; text-align: left;">
+<p style="font-size: 0.75rem; color: var(--rescue-orange); margin-bottom: 8px; font-family: 'Share Tech Mono', monospace;">CREDENCIALES DE PRUEBA:</p>
+<div style="font-size: 0.75rem; color: var(--text-muted); font-family: 'Share Tech Mono', monospace; line-height: 1.8;">
+<div><i class="fas fa-user-shield" style="color: var(--rescue-orange);"></i> admin / admin123</div>
+<div><i class="fas fa-chalkboard-teacher" style="color: var(--coyote);"></i> instructor / instructor123</div>
+<div><i class="fas fa-user-graduate" style="color: #64b5f6;"></i> alumno / alumno123</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+<div class="brand-area">
+<div class="logo-placeholder"><i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--coyote);"></i></div>
+<div class="brand-title">SAR-FAB</div>
+<div class="brand-subtitle">VILLA MONTES // SISTEMA INTEGRAL</div>
+</div>
+<nav class="nav-menu">
+<div class="nav-item"><a class="nav-link active" onclick="showSection('dashboard')"><i class="fas fa-chart-line"></i> INICIO</a></div>
+<div class="nav-item">
+<a class="nav-link" onclick="toggleSubmenu(this)"><i class="fas fa-user-graduate"></i> ALUMNOS <i class="fas fa-chevron-down" style="margin-left:auto;font-size:0.8rem;"></i></a>
+<div class="submenu">
+<a href="#" onclick="loadList('alumno', 'Primer Año')">Primer Año</a>
+<a href="#" onclick="loadList('alumno', 'Segundo Año')">Segundo Año</a>
+<a href="#" onclick="loadList('alumno', 'Tercer Año')">Tercer Año</a>
+</div>
+</div>
+<div class="nav-item">
+<a class="nav-link" onclick="toggleSubmenu(this)"><i class="fas fa-first-aid"></i> RESCATISTAS <i class="fas fa-chevron-down" style="margin-left:auto;font-size:0.8rem;"></i></a>
+<div class="submenu">
+<a href="#" onclick="loadList('rescatista', 'Inicial')">Inicial</a>
+<a href="#" onclick="loadList('rescatista', 'Segundo')">Segundo</a>
+<a href="#" onclick="loadList('rescatista', 'Primero')">Primero</a>
+<a href="#" onclick="loadList('rescatista', 'Máster')">Máster</a>
+<a href="#" onclick="loadList('rescatista', 'Comando')">Comando</a>
+</div>
+</div>
+<div class="nav-item">
+<a class="nav-link" onclick="toggleSubmenu(this)"><i class="fas fa-user-tie"></i> PERSONAL CUADRO <i class="fas fa-chevron-down" style="margin-left:auto;font-size:0.8rem;"></i></a>
+<div class="submenu">
+<a href="#" onclick="loadList('militar', 'Grados')">Sargentos y Suboficiales</a>
+<a href="#" onclick="loadList('militar', 'Oficiales')">Oficiales Subalternos</a>
+</div>
+</div>
+<div class="nav-item">
+<a class="nav-link" onclick="toggleSubmenu(this)" style="color: var(--rescue-orange);"><i class="fas fa-boxes-stacked"></i> INVENTARIO <i class="fas fa-chevron-down" style="margin-left:auto;font-size:0.8rem;"></i></a>
+<div class="submenu">
+<a href="#" onclick="showSection('inventario')">📦 Material de Rescate</a>
+<a href="#" onclick="showSection('inventario')">🏥 Equipos Médicos</a>
+<a href="#" onclick="showSection('inventario')">🪢 Cuerdas y Arnés</a>
+<a href="#" onclick="showSection('inventario')">🚁 Equipos Aéreos</a>
+<a href="#" onclick="showSection('inventario')">🔥 Bombero Forestal</a>
+</div>
+</div>
+<div class="nav-item"><a class="nav-link" onclick="showSection('especialidades')"><i class="fas fa-tools"></i> ESPECIALIDADES</a></div>
+<div class="nav-item"><a class="nav-link" onclick="showSection('materias')"><i class="fas fa-book"></i> MATERIAS</a></div>
+<div class="nav-item"><a class="nav-link" onclick="showSection('asistencia')"><i class="fas fa-calendar-check"></i> ASISTENCIA</a></div>
+<div class="nav-item"><a class="nav-link" onclick="showSection('operaciones')"><i class="fas fa-helicopter"></i> OPERACIONES</a></div>
+<div class="nav-item">
+<a class="nav-link" onclick="showSection('comunicaciones')" style="color: #2196f3;">
+<i class="fas fa-comments"></i> COMUNICACIONES
+<span class="nav-badge" id="commsBadge" style="display:none;">0</span>
+</a>
+</div>
+<div class="nav-item admin-only hidden"><a class="nav-link" onclick="showSection('admin')"><i class="fas fa-cogs"></i> ADMINISTRACIÓN</a></div>
+<div class="nav-item"><a class="nav-link" onclick="showSection('historia')"><i class="fas fa-history"></i> HISTORIA</a></div>
+<div class="nav-item"><a class="nav-link" onclick="logout()"><i class="fas fa-sign-out-alt"></i> CERRAR SESIÓN</a></div>
+</nav>
+</aside>
+<!-- MAIN -->
+<main class="main-content">
+<header class="top-bar">
+<div style="display: flex; align-items: center;">
+<button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('active')"><i class="fas fa-bars"></i></button>
+<div class="page-title" id="pageTitle">PANEL DE CONTROL</div>
+</div>
+<div class="user-profile">
+<span class="status-badge" id="userRoleBadge">ADMINISTRADOR</span>
+<div class="user-avatar" onclick="document.getElementById('headerPhotoInput').click()"><img id="currentUserImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23000' width='100' height='100'/><circle cx='50' cy='40' r='20' fill='%238B7D6B'/><path d='M20 90 Q50 60 80 90 L80 100 L20 100 Z' fill='%238B7D6B'/></svg>"></div>
+<input type="file" id="headerPhotoInput" accept="image/*" style="display:none;" onchange="updateHeaderPhoto(this)">
+</div>
+</header>
+<div class="content-scroll">
+<!-- DASHBOARD -->
+<div id="dashboard" class="section-view">
+<div class="profile-hero">
+<div class="profile-hero-photo" onclick="document.getElementById('heroPhotoInput').click()">
+<img id="heroProfileImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23000' width='200' height='200'/><circle cx='100' cy='80' r='40' fill='%238B7D6B'/><path d='M40 180 Q100 120 160 180 L160 200 L40 200 Z' fill='%238B7D6B'/></svg>">
+<input type="file" id="heroPhotoInput" accept="image/*" style="display:none;" onchange="updateHeroPhoto(this)">
+</div>
+<div class="profile-hero-info">
+<h2 id="heroUserName">ADMINISTRADOR GENERAL</h2>
+<div class="role-badge" id="heroUserRole">ACCESO TOTAL AL SISTEMA</div>
+<div class="info-grid">
+<div class="info-item"><span>UNIDAD</span><strong>SAR-FAB VILLA MONTES</strong></div>
+<div class="info-item"><span>ÚLTIMO ACCESO</span><strong id="heroLastAccess">--</strong></div>
+<div class="info-item"><span>ESTADO</span><strong style="color: #8bc34a;"><span class="online-indicator"></span>OPERATIVO</strong></div>
+<div class="info-item"><span>SESIÓN</span><strong id="heroSessionTime">--</strong></div>
+</div>
+<div class="profile-motto">«PARA QUE OTROS PUEDAN VIVIR»</div>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-label">Total Alumnos</div><div class="stat-value" id="statAlumnos">0</div></div>
+<div class="stat-card"><div class="stat-label">Rescatistas Activos</div><div class="stat-value" id="statRescatistas">0</div></div>
+<div class="stat-card"><div class="stat-label">Personal Militar</div><div class="stat-value" id="statMilitares">0</div></div>
+<div class="stat-card inventario" onclick="showSection('inventario')"><div class="stat-label"><i class="fas fa-boxes-stacked"></i> Inventario</div><div class="stat-value" id="statInventario">0</div><div style="color: var(--rescue-orange); font-size: 0.8rem;">Click para gestionar →</div></div>
+<div class="stat-card comms" onclick="showSection('comunicaciones')"><div class="stat-label"><i class="fas fa-comments"></i> Mensajes</div><div class="stat-value" id="statMensajes">0</div><div style="color: #2196f3; font-size: 0.8rem;">Click para comunicarse →</div></div>
+<div class="stat-card comms" onclick="showSection('comunicaciones')"><div class="stat-label"><i class="fas fa-bullhorn"></i> Anuncios</div><div class="stat-value" id="statAnuncios">0</div><div style="color: #2196f3; font-size: 0.8rem;">Comunicados oficiales</div></div>
+</div>
+</div>
+<!-- COMUNICACIONES -->
+<div id="comunicaciones" class="section-view hidden">
+<div class="comms-container">
+<div class="comms-sidebar">
+<div class="comms-sidebar-header">
+<h3><i class="fas fa-comments"></i> MENSAJERÍA SAR-FAB</h3>
+<input type="text" class="comms-search" placeholder="Buscar contacto..." onkeyup="filterCommsContacts(this.value)">
+</div>
+<div class="comms-tabs">
+<button class="comms-tab active" onclick="switchCommsTab('directos', this)"><i class="fas fa-user"></i> Directos</button>
+<button class="comms-tab" onclick="switchCommsTab('grupo', this)"><i class="fas fa-users"></i> Grupo</button>
+<button class="comms-tab" onclick="switchCommsTab('anuncios', this)"><i class="fas fa-bullhorn"></i> Avisos</button>
+</div>
+<div class="comms-list" id="commsList"></div>
+<button class="btn-action btn-comms" style="margin: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="openNewAnnouncement()">
+<i class="fas fa-bullhorn"></i> NUEVO ANUNCIO OFICIAL
+</button>
+</div>
+<div class="comms-main">
+<div class="comms-main-header" id="commsMainHeader">
+<div class="comms-main-header-info">
+<div class="comms-item-avatar group"><i class="fas fa-comments"></i></div>
+<div>
+<h3 id="commsChatTitle">Seleccione una conversación</h3>
+<p id="commsChatSubtitle">Elija un contacto o grupo para iniciar</p>
+</div>
+</div>
+<div>
+<button class="btn-action" style="padding: 6px 12px; font-size: 0.8rem;" onclick="clearCurrentChat()"><i class="fas fa-trash"></i></button>
+</div>
+</div>
+<div class="comms-messages" id="commsMessages">
+<div class="comms-empty">
+<i class="fas fa-paper-plane"></i>
+<h3>SAR-FAB COMUNICACIONES</h3>
+<p>Sistema de mensajería interna para todos los integrantes de la unidad SAR-FAB Villa Montes.</p>
+<p style="margin-top: 15px; font-size: 0.85rem;"><i class="fas fa-info-circle" style="color: var(--rescue-orange);"></i> Seleccione una conversación para comenzar</p>
+</div>
+</div>
+<div class="comms-input-area" id="commsInputArea" style="display: none;">
+<textarea class="comms-input" id="commsInput" placeholder="Escriba su mensaje..." rows="1" onkeydown="handleCommsKey(event)"></textarea>
+<button class="comms-send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+</div>
+</div>
+<!-- INVENTARIO -->
+<div id="inventario" class="section-view hidden">
+<div class="stats-grid" style="margin-bottom: 20px;">
+<div class="stat-card inventario" style="cursor: default;"><div class="stat-label"><i class="fas fa-boxes-stacked"></i> TOTAL ITEMS</div><div class="stat-value" id="invTotal">0</div></div>
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-check-circle"></i> ÓPTIMO</div><div class="stat-value" id="invOptimo" style="color: #8bc34a;">0</div></div>
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-wrench"></i> MANTENIMIENTO</div><div class="stat-value" id="invMantenimiento" style="color: #ffc107;">0</div></div>
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-exclamation-triangle"></i> FUERA SERVICIO</div><div class="stat-value" id="invFuera" style="color: #f44336;">0</div></div>
+</div>
+<div class="data-panel">
+<div class="panel-header">
+<div class="panel-title"><i class="fas fa-boxes-stacked"></i> INVENTARIO DE MATERIAL DE RESCATE</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+<button class="btn-action btn-inventario" onclick="openInventarioModal()"><i class="fas fa-plus"></i> AGREGAR MATERIAL</button>
+<button class="btn-action" onclick="exportInventario()"><i class="fas fa-file-export"></i> EXPORTAR CSV</button>
+</div>
+</div>
+<div class="inv-filters">
+<div class="inv-filter-group"><label><i class="fas fa-search"></i></label><input type="text" id="invSearch" placeholder="Buscar..." onkeyup="filterInventario()" style="min-width: 200px;"></div>
+<div class="inv-filter-group"><label>Categoría:</label><select id="invFilterCat" onchange="filterInventario()">
+<option value="">TODAS</option>
+<option>Cuerdas y Arnés</option><option>Equipos Médicos</option><option>Camillas y Transporte</option>
+<option>Comunicaciones</option><option>Iluminación</option><option>Herramientas</option>
+<option>Equipos Aéreos</option><option>Protección Personal</option><option>Drones</option>
+<option>Canes</option><option>Bombero Forestal</option><option>Otros</option>
+</select></div>
+<div class="inv-filter-group"><label>Estado:</label><select id="invFilterEstado" onchange="filterInventario()"><option value="">TODOS</option><option>Óptimo</option><option>Bueno</option><option>Regular</option><option>En mantenimiento</option><option>Fuera de servicio</option></select></div>
+<div class="inv-filter-group"><label>Ubicación:</label><select id="invFilterUbic" onchange="filterInventario()"><option value="">TODAS</option><option>Almacén Principal</option><option>Vehículo SAR-01</option><option>Vehículo SAR-02</option><option>Helicóptero</option><option>Puesto de Comando</option><option>Taller</option><option>Unidad Forestal</option></select></div>
+</div>
+<div style="overflow-x: auto;">
+<table>
+<thead><tr><th>CÓDIGO</th><th>IMG</th><th>NOMBRE</th><th>CATEGORÍA</th><th>MARCA/MODELO</th><th>CANT.</th><th>ESTADO</th><th>UBICACIÓN</th><th>ÚLT.MANT</th><th>ACCIONES</th></tr></thead>
+<tbody id="inventarioBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- ESPECIALIDADES -->
+<div id="especialidades" class="section-view hidden">
+<div class="data-panel" style="padding: 30px;">
+<h2 style="color: var(--coyote); font-family: 'Black Ops One'; margin-bottom: 20px;"><i class="fas fa-tools" style="color: var(--rescue-orange);"></i> ESPECIALIDADES SAR-FAB</h2>
+<p style="color: var(--text-muted); margin-bottom: 30px;">Especialidades certificadas de la unidad SAR-FAB Villa Montes.</p>
+<div class="esp-grid" id="espList"></div>
+</div>
+</div>
+<!-- LISTADOS -->
+<div id="listView" class="section-view hidden">
+<div class="data-panel">
+<div class="panel-header">
+<div class="panel-title" id="listTitle">LISTADO</div>
+<button class="btn-action btn-orange" onclick="openAddModal()"><i class="fas fa-plus"></i> AGREGAR</button>
+</div>
+<div style="padding: 20px;"><input type="text" class="tactical-input" placeholder="BUSCAR..." onkeyup="filterTable(this.value)" style="max-width: 300px;"></div>
+<div style="overflow-x: auto;"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+</div>
+</div>
+<!-- MATERIAS -->
+<div id="materias" class="section-view hidden">
+<div class="panel-header" style="margin-bottom: 20px;">
+<div class="panel-title">GESTIÓN ACADÉMICA</div>
+<button class="btn-action btn-orange" onclick="openMateriaModal()"><i class="fas fa-plus"></i> NUEVA MATERIA</button>
+</div>
+<div class="stats-grid" id="materiasContainer"></div>
+</div>
+<!-- ASISTENCIA -->
+<div id="asistencia" class="section-view hidden">
+<div class="data-panel">
+<div class="panel-header"><div class="panel-title">CONTROL DE ASISTENCIA</div><div style="font-family: 'Share Tech Mono'; color: var(--coyote);">FECHA: <span id="currentDate"></span></div></div>
+<div style="padding: 20px;"><button class="btn-action" onclick="saveAttendance()">GUARDAR REGISTRO</button></div>
+<table><thead><tr><th>NOMBRE</th><th>CATEGORÍA</th><th>HORA</th><th>ESTADO</th><th>OBSERVACIÓN</th></tr></thead><tbody id="attendanceBody"></tbody></table>
+</div>
+</div>
+<!-- OPERACIONES -->
+<div id="operaciones" class="section-view hidden">
+<div class="data-panel">
+<div class="panel-header"><div class="panel-title">REGISTRO OPERATIVO (SCI/IANSAR)</div><button class="btn-action btn-orange">NUEVA OPERACIÓN</button></div>
+<table><thead><tr><th>CÓDIGO</th><th>FECHA</th><th>TIPO</th><th>LUGAR</th><th>RESPONSABLE</th><th>ESTADO</th></tr></thead>
+<tbody><tr><td>OPS-2026-042</td><td>25/12/2026</td><td>EVACUACIÓN AEROMÉDICA</td><td>CAMPO CAIPIPENDI</td><td>TEN. SILVA</td><td><span class="badge-status bg-active">FINALIZADA</span></td></tr></tbody></table>
+</div>
+</div>
+<!-- ADMIN -->
+<div id="admin" class="section-view hidden">
+<div class="stats-grid" style="margin-bottom: 20px;">
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-users-cog"></i> USUARIOS TOTALES</div><div class="stat-value" id="statUsers">0</div></div>
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-user-shield"></i> ADMINISTRADORES</div><div class="stat-value" id="statAdmins">0</div></div>
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-user-tie"></i> PERSONAL CUADRO</div><div class="stat-value" id="statCuadro">0</div></div>
+<div class="stat-card" style="cursor: default;"><div class="stat-label"><i class="fas fa-user-graduate"></i> ALUMNOS</div><div class="stat-value" id="statAlumnosUsers">0</div></div>
+</div>
+<div class="data-panel">
+<div class="panel-header">
+<div class="panel-title"><i class="fas fa-users-cog"></i> GESTIÓN DE USUARIOS</div>
+<button class="btn-action btn-inventario" onclick="openUserModal()"><i class="fas fa-user-plus"></i> AGREGAR USUARIO</button>
+</div>
+<div style="padding: 20px;">
+<input type="text" class="tactical-input" placeholder="Buscar usuario..." onkeyup="filterUsers(this.value)" style="max-width: 300px;">
+</div>
+<div id="usersList"></div>
+</div>
+</div>
+<!-- HISTORIA -->
+<div id="historia" class="section-view hidden">
+<div class="data-panel" style="padding: 30px;">
+<h2 style="color: var(--coyote); font-family: 'Black Ops One'; margin-bottom: 20px;">HISTORIA INSTITUCIONAL</h2>
+<p style="margin-bottom: 20px; line-height: 1.6;">El Servicio de Búsqueda y Salvamento (SAR) de la Fuerza Aérea Boliviana tiene como misión planificar, coordinar y ejecutar misiones de búsqueda, rescate y salvamento de vidas humanas.</p>
+<div style="border-left: 3px solid var(--rescue-orange); padding-left: 20px;"><h3 style="color: var(--text-main);">VISIÓN</h3><p>Constituirse en un grupo de búsqueda y salvamento moderno, líder a nivel nacional.</p></div>
+</div>
+</div>
+</div>
+</main>
+<!-- MODAL AGREGAR PERSONAL -->
+<div id="modalForm" class="modal-overlay">
+<div class="modal-content">
+<div class="modal-header"><span id="modalTitle">REGISTRO</span><span style="cursor:pointer;" onclick="closeModal('modalForm')">X</span></div>
+<div class="form-grid">
+<div class="photo-upload-container">
+<div class="photo-preview" onclick="document.getElementById('f_foto').click()">
+<img id="f_foto_preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 150'><rect fill='%23000' width='150' height='150'/><circle cx='75' cy='60' r='30' fill='%238B7D6B'/><path d='M30 140 Q75 90 120 140 L120 150 L30 150 Z' fill='%238B7D6B'/></svg>">
+</div>
+<input type="file" id="f_foto" accept="image/*" style="display:none;" onchange="previewFoto(this)">
+<button class="btn-action" onclick="document.getElementById('f_foto').click()"><i class="fas fa-camera"></i> SUBIR FOTO DE PERFIL</button>
+</div>
+<div class="input-group"><label>NOMBRES Y APELLIDOS *</label><input type="text" id="f_nombre" class="tactical-input"></div>
+<div class="input-group"><label>C.I. *</label><input type="text" id="f_ci" class="tactical-input"></div>
+<div class="input-group"><label>TELÉFONO</label><input type="tel" id="f_telefono" class="tactical-input"></div>
+<div class="input-group"><label>FECHA INCORPORACIÓN</label><input type="date" id="f_ingreso" class="tactical-input"></div>
+<div class="input-group"><label id="lbl_categoria">CATEGORÍA</label><select id="f_categoria" class="tactical-input"></select></div>
+<div class="input-group"><label>ESTADO</label><select id="f_estado" class="tactical-input"><option value="Activo">ACTIVO</option><option value="Inactivo">INACTIVO</option></select></div>
+</div>
+<div style="padding: 0 30px 30px; text-align: right;">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalForm')">CANCELAR</button>
+<button class="btn-action btn-orange" onclick="saveRecord()">GUARDAR</button>
+</div>
+</div>
+</div>
+<!-- MODAL MATERIAS -->
+<div id="modalMateria" class="modal-overlay">
+<div class="modal-content">
+<div class="modal-header"><span>NUEVA MATERIA</span><span style="cursor:pointer;" onclick="closeModal('modalMateria')">X</span></div>
+<div class="form-grid">
+<div class="input-group full-width"><label>NOMBRE *</label><input type="text" id="m_nombre" class="tactical-input"></div>
+<div class="input-group"><label>AÑO</label><select id="m_anio" class="tactical-input"><option>Primer Año</option><option>Segundo Año</option><option>Tercer Año</option><option>Rescatistas</option></select></div>
+<div class="input-group"><label>INSTRUCTOR</label><input type="text" id="m_instructor" class="tactical-input"></div>
+<div class="input-group full-width"><label>DESCRIPCIÓN</label><textarea id="m_desc" class="tactical-input" rows="3"></textarea></div>
+</div>
+<div style="padding: 0 30px 30px; text-align: right;">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalMateria')">CANCELAR</button>
+<button class="btn-action btn-orange" onclick="saveMateria()">GUARDAR</button>
+</div>
+</div>
+</div>
+<!-- MODAL INVENTARIO -->
+<div id="modalInventario" class="modal-overlay">
+<div class="modal-content">
+<div class="modal-header"><span><i class="fas fa-boxes-stacked"></i> <span id="invModalTitle">AGREGAR MATERIAL</span></span><span style="cursor:pointer;" onclick="closeModal('modalInventario')">X</span></div>
+<div class="form-grid">
+<div class="input-group"><label>CÓDIGO/SERIE *</label><input type="text" id="inv_codigo" class="tactical-input" placeholder="SAR-XXX-001"></div>
+<div class="input-group"><label>NOMBRE *</label><input type="text" id="inv_nombre" class="tactical-input"></div>
+<div class="input-group"><label>CATEGORÍA *</label><select id="inv_categoria" class="tactical-input">
+<option value="">Seleccionar...</option>
+<option>Cuerdas y Arnés</option><option>Equipos Médicos</option><option>Camillas y Transporte</option>
+<option>Comunicaciones</option><option>Iluminación</option><option>Herramientas</option>
+<option>Equipos Aéreos</option><option>Protección Personal</option><option>Drones</option>
+<option>Canes</option><option>Bombero Forestal</option><option>Otros</option>
+</select></div>
+<div class="input-group"><label>MARCA</label><input type="text" id="inv_marca" class="tactical-input"></div>
+<div class="input-group"><label>MODELO</label><input type="text" id="inv_modelo" class="tactical-input"></div>
+<div class="input-group"><label>CANTIDAD *</label><input type="number" id="inv_cantidad" class="tactical-input" min="0" value="1"></div>
+<div class="input-group"><label>ESTADO *</label><select id="inv_estado" class="tactical-input"><option>Óptimo</option><option>Bueno</option><option>Regular</option><option>En mantenimiento</option><option>Fuera de servicio</option></select></div>
+<div class="input-group"><label>UBICACIÓN *</label><select id="inv_ubicacion" class="tactical-input">
+<option>Almacén Principal</option><option>Vehículo SAR-01</option><option>Vehículo SAR-02</option>
+<option>Helicóptero</option><option>Puesto de Comando</option><option>Taller</option><option>Unidad Forestal</option>
+</select></div>
+<div class="input-group"><label>FECHA INGRESO</label><input type="date" id="inv_ingreso" class="tactical-input"></div>
+<div class="input-group"><label>ÚLTIMO MANTENIMIENTO</label><input type="date" id="inv_mantenimiento" class="tactical-input"></div>
+<div class="input-group"><label>PRÓXIMO MANTENIMIENTO</label><input type="date" id="inv_proxMant" class="tactical-input"></div>
+<div class="input-group"><label>RESPONSABLE</label><input type="text" id="inv_responsable" class="tactical-input"></div>
+<div class="input-group full-width"><label>OBSERVACIONES</label><textarea id="inv_observaciones" class="tactical-input" rows="3"></textarea></div>
+</div>
+<div style="padding: 0 30px 30px; text-align: right;">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalInventario')">CANCELAR</button>
+<button class="btn-action btn-orange" onclick="saveInventario()"><i class="fas fa-save"></i> GUARDAR</button>
+</div>
+</div>
+</div>
+<!-- MODAL DETALLE INVENTARIO -->
+<div id="modalInvDetalle" class="modal-overlay">
+<div class="modal-content" style="max-width: 1000px;">
+<div class="modal-header"><span><i class="fas fa-info-circle"></i> DETALLE DEL MATERIAL</span><span style="cursor:pointer;" onclick="closeModal('modalInvDetalle')">X</span></div>
+<div class="inv-detail-header">
+<div class="inv-detail-img" id="invDetalleImg"><i class="fas fa-box"></i></div>
+<div class="inv-detail-info">
+<h1 id="invDetalleNombre">NOMBRE</h1>
+<div class="inv-code" id="invDetalleCodigo">CÓDIGO</div>
+<div class="inv-detail-grid">
+<div class="inv-detail-item"><span>CATEGORÍA</span><strong id="invDetalleCat">--</strong></div>
+<div class="inv-detail-item"><span>MARCA/MODELO</span><strong id="invDetalleMarca">--</strong></div>
+<div class="inv-detail-item"><span>CANTIDAD</span><strong id="invDetalleCant" style="color: var(--rescue-orange); font-size: 1.3rem;">--</strong></div>
+<div class="inv-detail-item"><span>ESTADO</span><strong id="invDetalleEstado">--</strong></div>
+<div class="inv-detail-item"><span>UBICACIÓN</span><strong id="invDetalleUbic">--</strong></div>
+<div class="inv-detail-item"><span>RESPONSABLE</span><strong id="invDetalleResp">--</strong></div>
+<div class="inv-detail-item"><span>INGRESO</span><strong id="invDetalleIng">--</strong></div>
+<div class="inv-detail-item"><span>ÚLT. MANT.</span><strong id="invDetalleMant">--</strong></div>
+</div>
+</div>
+</div>
+<div style="padding: 30px;">
+<h3 style="font-family: 'Black Ops One'; color: var(--coyote); font-size: 1.3rem; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--border);"><i class="fas fa-clipboard-list" style="color: var(--rescue-orange);"></i> OBSERVACIONES</h3>
+<p id="invDetalleObs" style="color: var(--text-muted); line-height: 1.6; margin-bottom: 25px;">Sin observaciones.</p>
+<h3 style="font-family: 'Black Ops One'; color: var(--coyote); font-size: 1.3rem; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+<span><i class="fas fa-wrench" style="color: var(--rescue-orange);"></i> HISTORIAL DE MANTENIMIENTO</span>
+<button class="btn-action" style="font-size: 0.8rem; padding: 6px 12px;" onclick="openMantForm()"><i class="fas fa-plus"></i> AGREGAR</button>
+</h3>
+<div id="invMantForm" style="display: none; background: rgba(0,0,0,0.3); padding: 15px; border: 1px solid var(--border); margin-bottom: 15px;">
+<div class="form-grid" style="padding: 0;">
+<div class="input-group"><label>Fecha</label><input type="date" id="newMantFecha" class="tactical-input"></div>
+<div class="input-group"><label>Tipo</label><select id="newMantTipo" class="tactical-input"><option>Preventivo</option><option>Correctivo</option><option>Inspección</option><option>Revisión técnica</option></select></div>
+<div class="input-group full-width"><label>Descripción</label><textarea id="newMantDesc" class="tactical-input" rows="2"></textarea></div>
+<div class="input-group"><label>Realizado por</label><input type="text" id="newMantResp" class="tactical-input"></div>
+<div class="input-group"><label>Costo (Bs.)</label><input type="number" id="newMantCosto" class="tactical-input"></div>
+<div class="input-group full-width" style="text-align: right;">
+<button class="btn-action" style="background:#333;" onclick="closeMantForm()">CANCELAR</button>
+<button class="btn-action btn-orange" onclick="saveMantEntry()">GUARDAR</button>
+</div>
+</div>
+</div>
+<div id="invMantLog"></div>
+</div>
+<div style="padding: 20px 30px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; background: rgba(0,0,0,0.3);">
+<button class="btn-action btn-danger" onclick="deleteInventarioItem()"><i class="fas fa-trash"></i> ELIMINAR</button>
+<div style="display: flex; gap: 10px;">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalInvDetalle')">CERRAR</button>
+<button class="btn-action btn-orange" onclick="editInventarioItem()"><i class="fas fa-edit"></i> EDITAR</button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL ESPECIALIDADES -->
+<div id="modalEspDetalle" class="modal-overlay">
+<div class="modal-content">
+<div class="modal-header">
+<span><i class="fas fa-tools" style="color: var(--rescue-orange);"></i> <span id="espDetalleNombre">ESPECIALIDAD</span></span>
+<span style="cursor:pointer;" onclick="closeModal('modalEspDetalle')">X</span>
+</div>
+<div class="esp-modal-tabs">
+<button class="esp-tab active" onclick="switchEspTab('info', this)"><i class="fas fa-info-circle"></i> INFORMACIÓN</button>
+<button class="esp-tab" onclick="switchEspTab('docs', this)"><i class="fas fa-file-pdf"></i> DOCUMENTOS</button>
+<button class="esp-tab" onclick="switchEspTab('videos', this)"><i class="fas fa-video"></i> VIDEOS</button>
+<button class="esp-tab" onclick="switchEspTab('audio', this)"><i class="fas fa-music"></i> AUDIO</button>
+<button class="esp-tab" onclick="switchEspTab('fotos', this)"><i class="fas fa-images"></i> FOTOS</button>
+</div>
+<div id="esp-tab-info" class="esp-tab-content active">
+<div style="display: grid; grid-template-columns: 100px 1fr; gap: 20px;">
+<div class="esp-icon" style="width: 100px; height: 100px;"><i id="espDetalleIcono" class="fas fa-tools" style="font-size: 2.5rem;"></i></div>
+<div>
+<h2 id="espDetalleTitulo" style="font-family: 'Black Ops One'; color: var(--coyote); font-size: 1.8rem; margin-bottom: 10px;">NOMBRE</h2>
+<p id="espDetalleDesc" style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">Descripción</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div class="info-item"><span>RESGATISTAS</span><strong id="espDetalleCount">0</strong></div>
+<div class="info-item"><span>DOCS</span><strong id="espDetalleDocs">0</strong></div>
+<div class="info-item"><span>VIDEOS</span><strong id="espDetalleVideos">0</strong></div>
+<div class="info-item"><span>AUDIO</span><strong id="espDetalleAudio">0</strong></div>
+<div class="info-item"><span>FOTOS</span><strong id="espDetalleFotos">0</strong></div>
+</div>
+</div>
+</div>
+</div>
+<div id="esp-tab-docs" class="esp-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-file-pdf"></i> DOCUMENTOS</h3>
+<input type="file" id="espDocInput" multiple style="display:none;" onchange="uploadEspFile('docs', this)">
+<button class="upload-btn" onclick="document.getElementById('espDocInput').click()"><i class="fas fa-upload"></i> SUBIR DOCUMENTOS</button>
+<div class="file-list" id="espDocsList"></div>
+</div>
+<div id="esp-tab-videos" class="esp-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-video"></i> VIDEOS</h3>
+<input type="file" id="espVideoInput" accept="video/*" multiple style="display:none;" onchange="uploadEspFile('videos', this)">
+<button class="upload-btn" onclick="document.getElementById('espVideoInput').click()"><i class="fas fa-upload"></i> SUBIR VIDEOS</button>
+<div class="video-player" id="espVideoPlayer" style="display: none;"><video id="espVideoElement" controls></video></div>
+<div class="file-list" id="espVideosList"></div>
+</div>
+<div id="esp-tab-audio" class="esp-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-music"></i> AUDIO</h3>
+<input type="file" id="espAudioInput" accept="audio/*" multiple style="display:none;" onchange="uploadEspFile('audio', this)">
+<button class="upload-btn" onclick="document.getElementById('espAudioInput').click()"><i class="fas fa-upload"></i> SUBIR AUDIO</button>
+<div class="audio-player" id="espAudioPlayer" style="display: none;"><i class="fas fa-headphones"></i><p id="espAudioName">-</p><audio id="espAudioElement" controls style="width: 100%;"></audio></div>
+<div class="file-list" id="espAudioList"></div>
+</div>
+<div id="esp-tab-fotos" class="esp-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-images"></i> FOTOGRAFÍAS</h3>
+<input type="file" id="espFotoInput" accept="image/*" multiple style="display:none;" onchange="uploadEspFile('fotos', this)">
+<button class="upload-btn" onclick="document.getElementById('espFotoInput').click()"><i class="fas fa-upload"></i> SUBIR FOTOS</button>
+<div class="media-grid" id="espFotosList"></div>
+</div>
+</div>
+</div>
+<!-- MODAL HOJA DE VIDA -->
+<div id="modalHV" class="modal-overlay">
+<div class="modal-content">
+<div class="modal-header">
+<span><i class="fas fa-id-card" style="color: var(--rescue-orange);"></i> HOJA DE VIDA - <span id="hvModalTitle">INTEGRANTE</span></span>
+<span style="cursor:pointer;" onclick="closeModal('modalHV')">X</span>
+</div>
+<div class="hv-header">
+<div class="hv-photo-container">
+<div class="hv-photo" onclick="document.getElementById('hvPhotoInput').click()">
+<img id="hvPhoto" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect fill='%23000' width='200' height='200'/><circle cx='100' cy='80' r='40' fill='%238B7D6B'/></svg>">
+</div>
+<div class="hv-photo-overlay"><i class="fas fa-camera"></i> CAMBIAR</div>
+<input type="file" id="hvPhotoInput" accept="image/*" style="display:none;" onchange="updateHvPhoto(this)">
+</div>
+<div class="hv-info">
+<h1 id="hvNombre">NOMBRE</h1>
+<div class="hv-level" id="hvNivel">NIVEL</div>
+<div class="hv-info-grid">
+<div class="hv-info-item"><span>C.I.</span><strong id="hvCi">--</strong></div>
+<div class="hv-info-item"><span>INGRESO</span><strong id="hvIngreso">--</strong></div>
+<div class="hv-info-item"><span>ESTADO</span><strong id="hvEstado" style="color: #8bc34a;">ACTIVO</strong></div>
+<div class="hv-info-item"><span>TELÉFONO</span><strong id="hvTelefono">--</strong></div>
+</div>
+</div>
+</div>
+<div class="hv-body">
+<div class="hv-tabs">
+<button class="hv-tab active" onclick="switchHvTab('datos', this)"><i class="fas fa-user"></i> DATOS</button>
+<button class="hv-tab" onclick="switchHvTab('formacion', this)"><i class="fas fa-graduation-cap"></i> FORMACIÓN</button>
+<button class="hv-tab" onclick="switchHvTab('especialidades', this)"><i class="fas fa-tools"></i> ESPECIALIDADES</button>
+<button class="hv-tab" onclick="switchHvTab('operaciones', this)"><i class="fas fa-helicopter"></i> OPERACIONES</button>
+<button class="hv-tab" onclick="switchHvTab('galeria', this)"><i class="fas fa-images"></i> GALERÍA</button>
+<button class="hv-tab" onclick="switchHvTab('documentos', this)"><i class="fas fa-folder-open"></i> DOCUMENTOS</button>
+<button class="hv-tab" onclick="switchHvTab('historial', this)"><i class="fas fa-history"></i> HISTORIAL</button>
+</div>
+<div id="hv-tab-datos" class="hv-tab-content active">
+<h3 class="esp-section-title"><i class="fas fa-user-circle"></i> INFORMACIÓN PERSONAL</h3>
+<div class="form-grid" style="padding: 0;">
+<div class="hv-field"><label>Nombres</label><input type="text" id="hv_f_nombre"></div>
+<div class="hv-field"><label>C.I.</label><input type="text" id="hv_f_ci"></div>
+<div class="hv-field"><label>Nacimiento</label><input type="date" id="hv_f_nacimiento"></div>
+<div class="hv-field"><label>Lugar Nac.</label><input type="text" id="hv_f_lugar_nac"></div>
+<div class="hv-field"><label>Teléfono</label><input type="tel" id="hv_f_telefono"></div>
+<div class="hv-field"><label>Email</label><input type="email" id="hv_f_email"></div>
+<div class="hv-field full-width"><label>Dirección</label><input type="text" id="hv_f_direccion"></div>
+<div class="hv-field"><label>Sangre</label><select id="hv_f_sangre"><option value="">-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="hv-field"><label>Estado Civil</label><select id="hv_f_civil"><option value="">-</option><option>Soltero(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viudo(a)</option></select></div>
+<div class="hv-field full-width"><label>Emergencia</label><input type="text" id="hv_f_emergencia"></div>
+<div class="hv-field full-width"><label>Observaciones</label><textarea id="hv_f_observaciones" rows="3"></textarea></div>
+</div>
+</div>
+<div id="hv-tab-formacion" class="hv-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-graduation-cap"></i> FORMACIÓN</h3>
+<div class="hv-field full-width"><label>Cursos</label><textarea id="hv_f_cursos" rows="4"></textarea></div>
+<div class="hv-field full-width"><label>Certificaciones</label><textarea id="hv_f_certificaciones" rows="4"></textarea></div>
+<div class="hv-field full-width"><label>Capacitaciones</label><textarea id="hv_f_capacitaciones" rows="4"></textarea></div>
+<h3 class="esp-section-title" style="margin-top: 30px;"><i class="fas fa-plus-circle"></i> AGREGAR CURSO</h3>
+<div class="form-grid" style="padding: 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--border);">
+<div class="hv-field"><label>Nombre</label><input type="text" id="newCursoNombre"></div>
+<div class="hv-field"><label>Institución</label><input type="text" id="newCursoInstitucion"></div>
+<div class="hv-field"><label>Inicio</label><input type="date" id="newCursoInicio"></div>
+<div class="hv-field"><label>Fin</label><input type="date" id="newCursoFin"></div>
+<div class="hv-field full-width"><button class="upload-btn" onclick="addCursoCert()"><i class="fas fa-plus"></i> AGREGAR</button></div>
+</div>
+<div id="hvCursosList" style="margin-top: 20px;"></div>
+</div>
+<div id="hv-tab-especialidades" class="hv-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-tools"></i> ESPECIALIDADES</h3>
+<div id="hvEspCheckboxes" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px;"></div>
+<div class="hv-field full-width" style="margin-top: 20px;"><label>Competencias</label><textarea id="hv_f_competencias" rows="4"></textarea></div>
+</div>
+<div id="hv-tab-operaciones" class="hv-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-helicopter"></i> OPERACIONES</h3>
+<div class="form-grid" style="padding: 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); margin-bottom: 20px;">
+<div class="hv-field"><label>Código</label><input type="text" id="newOpCodigo"></div>
+<div class="hv-field"><label>Fecha</label><input type="date" id="newOpFecha"></div>
+<div class="hv-field"><label>Tipo</label><select id="newOpTipo"><option>Búsqueda y Salvamento</option><option>Rescate Vertical</option><option>Rescate Acuático</option><option>Evacuación</option></select></div>
+<div class="hv-field"><label>Lugar</label><input type="text" id="newOpLugar"></div>
+<div class="hv-field full-width"><label>Función</label><input type="text" id="newOpFuncion"></div>
+<div class="hv-field full-width"><button class="upload-btn" onclick="addOperacion()"><i class="fas fa-plus"></i> AGREGAR</button></div>
+</div>
+<div id="hvOperacionesList"></div>
+</div>
+<div id="hv-tab-galeria" class="hv-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-images"></i> GALERÍA</h3>
+<input type="file" id="hvGalleryInput" accept="image/*" multiple style="display:none;" onchange="uploadHvGallery(this)">
+<button class="upload-btn" onclick="document.getElementById('hvGalleryInput').click()"><i class="fas fa-upload"></i> SUBIR FOTOS</button>
+<div class="hv-gallery" id="hvGallery"></div>
+</div>
+<div id="hv-tab-documentos" class="hv-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-folder-open"></i> DOCUMENTOS</h3>
+<input type="file" id="hvDocInput" multiple style="display:none;" onchange="uploadHvDocs(this)">
+<button class="upload-btn" onclick="document.getElementById('hvDocInput').click()"><i class="fas fa-upload"></i> SUBIR</button>
+<div class="file-list" id="hvDocsList" style="margin-top: 20px;"></div>
+</div>
+<div id="hv-tab-historial" class="hv-tab-content">
+<h3 class="esp-section-title"><i class="fas fa-history"></i> HISTORIAL</h3>
+<div class="form-grid" style="padding: 20px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); margin-bottom: 20px;">
+<div class="hv-field"><label>Fecha</label><input type="date" id="newHistFecha"></div>
+<div class="hv-field"><label>Tipo</label><select id="newHistTipo"><option>Incorporación</option><option>Ascenso</option><option>Curso</option><option>Certificación</option><option>Operación</option><option>Reconocimiento</option><option>Otro</option></select></div>
+<div class="hv-field full-width"><label>Título</label><input type="text" id="newHistTitulo"></div>
+<div class="hv-field full-width"><label>Detalles</label><textarea id="newHistDetalles" rows="2"></textarea></div>
+<div class="hv-field full-width"><button class="upload-btn" onclick="addHistorial()"><i class="fas fa-plus"></i> AGREGAR</button></div>
+</div>
+<div class="hv-timeline" id="hvTimeline"></div>
+</div>
+</div>
+<div class="hv-actions">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalHV')">CERRAR</button>
+<button class="btn-action btn-orange" onclick="saveHojaVida()"><i class="fas fa-save"></i> GUARDAR</button>
+</div>
+</div>
+</div>
+<!-- MODAL USUARIO -->
+<div id="modalUsuario" class="modal-overlay">
+<div class="modal-content" style="max-width: 600px;">
+<div class="modal-header">
+<span><i class="fas fa-user-plus" style="color: var(--rescue-orange);"></i> CREAR NUEVO USUARIO</span>
+<span style="cursor:pointer;" onclick="closeModal('modalUsuario')">X</span>
+</div>
+<div class="form-grid">
+<div class="input-group full-width"><label>NOMBRE COMPLETO *</label><input type="text" id="u_nombre" class="tactical-input"></div>
+<div class="input-group"><label>USUARIO *</label><input type="text" id="u_usuario" class="tactical-input"></div>
+<div class="input-group"><label>CONTRASEÑA *</label><input type="password" id="u_password" class="tactical-input"></div>
+<div class="input-group full-width"><label>ROL *</label>
+<select id="u_rol" class="tactical-input">
+<option value="">Seleccionar...</option>
+<option value="Administrador General">🛡️ ADMINISTRADOR GENERAL</option>
+<option value="Instructor">🎓 INSTRUCTOR</option>
+<option value="Personal de Cuadro">🎖️ PERSONAL DE CUADRO</option>
+<option value="Rescatista">🦺 RESCATISTA</option>
+<option value="Alumno">🎓 ALUMNO</option>
+</select>
+</div>
+</div>
+<div style="padding: 0 30px 30px; text-align: right;">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalUsuario')">CANCELAR</button>
+<button class="btn-action btn-orange" onclick="saveUsuario()"><i class="fas fa-save"></i> CREAR</button>
+</div>
+</div>
+</div>
+<!-- MODAL NUEVO ANUNCIO -->
+<div id="modalAnuncio" class="modal-overlay">
+<div class="modal-content" style="max-width: 700px;">
+<div class="modal-header" style="background: linear-gradient(135deg, var(--rescue-orange), #ff8c42);">
+<span><i class="fas fa-bullhorn"></i> NUEVO ANUNCIO OFICIAL</span>
+<span style="cursor:pointer;" onclick="closeModal('modalAnuncio')">X</span>
+</div>
+<div class="form-grid">
+<div class="input-group full-width"><label>TÍTULO DEL ANUNCIO *</label><input type="text" id="anuncio_titulo" class="tactical-input" placeholder="Ej: Convocatoria a entrenamiento"></div>
+<div class="input-group"><label>PRIORIDAD</label>
+<select id="anuncio_prioridad" class="tactical-input">
+<option value="normal">📋 Normal</option>
+<option value="importante">⚠️ Importante</option>
+<option value="urgente">🚨 Urgente</option>
+</select>
+</div>
+<div class="input-group"><label>DIRIGIDO A</label>
+<select id="anuncio_dirigido" class="tactical-input">
+<option value="todos">👥 Todos los integrantes</option>
+<option value="instructores">🎓 Solo Instructores</option>
+<option value="alumnos">🎒 Solo Alumnos</option>
+<option value="rescatistas">🦺 Solo Rescatistas</option>
+<option value="administradores">🛡️ Solo Administradores</option>
+</select>
+</div>
+<div class="input-group full-width"><label>MENSAJE *</label><textarea id="anuncio_mensaje" class="tactical-input" rows="5" placeholder="Escriba el comunicado oficial..."></textarea></div>
+</div>
+<div style="padding: 0 30px 30px; text-align: right;">
+<button class="btn-action" style="background:#333;" onclick="closeModal('modalAnuncio')">CANCELAR</button>
+<button class="btn-action btn-orange" onclick="sendAnnouncement()"><i class="fas fa-paper-plane"></i> PUBLICAR ANUNCIO</button>
+</div>
+</div>
+</div>
+<script>
+const DB_KEY = 'sar_fab_db_final_v7';
+const ESPECIALIDADES = [
+{ nombre: 'Paramédico de Rescate', icono: 'fa-heartbeat', desc: 'Atención médica prehospitalaria.' },
+{ nombre: 'Museo de Rescate', icono: 'fa-landmark', desc: 'Preservación histórica institucional.' },
+{ nombre: 'Rescate Helitransportado', icono: 'fa-helicopter', desc: 'Operaciones con aeronaves.' },
+{ nombre: 'Rescate Vertical', icono: 'fa-mountain', desc: 'Trabajo en altura con cuerdas.' },
+{ nombre: 'Rescate Acuático', icono: 'fa-water', desc: 'Rescate en ambientes acuáticos.' },
+{ nombre: 'Rescate con Canes', icono: 'fa-dog', desc: 'Búsqueda con unidades caninas.' },
+{ nombre: 'Rescate en Selva', icono: 'fa-tree', desc: 'Operaciones en terreno selvático.' },
+{ nombre: 'Rescate con Drones', icono: 'fa-satellite', desc: 'Uso de UAVs para reconocimiento.' },
+{ nombre: 'Andinista de Rescate', icono: 'fa-snowflake', desc: 'Rescate en alta montaña.' },
+{ nombre: 'OPESAR', icono: 'fa-shield-alt', desc: 'Operaciones Especiales SAR.' },
+{ nombre: 'Bombero Forestal', icono: 'fa-fire', desc: 'Combate de incendios forestales.' }
+];
+let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
+alumnos: [], rescatistas: [], militares: [], operativo: [], materias: [], inventario: [],
+especialidadesData: {},
+users: [
+{ user: 'admin', pass: 'admin123', role: 'Administrador General', name: 'Comandante SAR-FAB', fechaCreacion: new Date().toISOString() },
+{ user: 'instructor', pass: 'instructor123', role: 'Instructor', name: 'Instructor Principal', fechaCreacion: new Date().toISOString() },
+{ user: 'alumno', pass: 'alumno123', role: 'Alumno', name: 'Alumno SAR-FAB', fechaCreacion: new Date().toISOString() }
+],
+messages: [],
+audit: [],
+profilePhoto: null
+};
+// Asegurar que los usuarios por defecto existan
+function ensureDefaultUsers() {
+const defaults = [
+{ user: 'admin', pass: 'admin123', role: 'Administrador General', name: 'Comandante SAR-FAB' },
+{ user: 'instructor', pass: 'instructor123', role: 'Instructor', name: 'Instructor Principal' },
+{ user: 'alumno', pass: 'alumno123', role: 'Alumno', name: 'Alumno SAR-FAB' }
+];
+defaults.forEach(d => {
+if (!db.users.find(u => u.user === d.user)) {
+db.users.push({ ...d, fechaCreacion: new Date().toISOString() });
+}
+});
+saveDB();
+}
+let currentUser = null, currentListType = '', currentFilter = '', editingId = null, sessionStartTime = null, currentInvId = null, invEditingId = null, currentEspId = null, currentHvId = null, currentHvType = null, hvTempData = null;
+let currentCommsTab = 'directos', currentChatTarget = null;
+function saveDB() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); updateStats(); updateCommsBadge(); } catch(e) { alert('Almacenamiento lleno'); } }
+function handleLogin() {
+const u = document.getElementById('loginUser').value.toLowerCase();
+const p = document.getElementById('loginPass').value;
+const user = db.users.find(x => x.user === u && x.pass === p);
+if(user) {
+currentUser = user; sessionStartTime = new Date();
+document.getElementById('loginScreen').classList.add('hidden');
+document.getElementById('userRoleBadge').textContent = user.role.toUpperCase();
+db.audit.unshift({ fecha: new Date().toLocaleString(), usuario: user.user, accion: 'INICIO DE SESIÓN' });
+saveDB();
+if(user.role === 'Administrador General') document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+else document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+updateDashboardProfile(); showSection('dashboard'); updateStats(); updateCommsBadge();
+} else { alert('Credenciales incorrectas.\n\nUse:\n• admin / admin123\n• instructor / instructor123\n• alumno / alumno123'); }
+}
+function updateDashboardProfile() {
+if(!currentUser) return;
+document.getElementById('heroUserName').textContent = currentUser.name.toUpperCase();
+document.getElementById('heroUserRole').textContent = currentUser.role.toUpperCase();
+document.getElementById('heroLastAccess').textContent = new Date().toLocaleString('es-ES');
+document.getElementById('heroSessionTime').textContent = (sessionStartTime || new Date()).toLocaleTimeString('es-ES');
+if(db.profilePhoto) {
+document.getElementById('heroProfileImg').src = db.profilePhoto;
+document.getElementById('currentUserImg').src = db.profilePhoto;
+}
+}
+function updateHeaderPhoto(input) {
+if(input.files && input.files[0]) {
+const reader = new FileReader();
+reader.onload = function(e) {
+db.profilePhoto = e.target.result;
+document.getElementById('currentUserImg').src = e.target.result;
+document.getElementById('heroProfileImg').src = e.target.result;
+saveDB();
+};
+reader.readAsDataURL(input.files[0]);
+}
+}
+function updateHeroPhoto(input) {
+if(input.files && input.files[0]) {
+const reader = new FileReader();
+reader.onload = function(e) {
+db.profilePhoto = e.target.result;
+document.getElementById('heroProfileImg').src = e.target.result;
+document.getElementById('currentUserImg').src = e.target.result;
+saveDB();
+};
+reader.readAsDataURL(input.files[0]);
+}
+}
+function logout() {
+if(currentUser) { db.audit.unshift({ fecha: new Date().toLocaleString(), usuario: currentUser.user, accion: 'CIERRE DE SESIÓN' }); saveDB(); }
+currentUser = null; sessionStartTime = null;
+document.getElementById('loginScreen').classList.remove('hidden');
+document.getElementById('loginUser').value = ''; document.getElementById('loginPass').value = '';
+document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+}
+function showSection(id) {
+document.querySelectorAll('.section-view').forEach(el => el.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+const titles = { 'dashboard': 'PANEL DE CONTROL', 'asistencia': 'ASISTENCIA', 'materias': 'MATERIAS', 'operaciones': 'OPERACIONES', 'historia': 'HISTORIA', 'admin': 'ADMINISTRACIÓN', 'inventario': 'INVENTARIO', 'especialidades': 'ESPECIALIDADES', 'comunicaciones': 'COMUNICACIONES' };
+document.getElementById('pageTitle').innerText = titles[id] || 'SAR-FAB';
+if(window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('active');
+if(id === 'asistencia') renderAttendance();
+if(id === 'materias') renderMaterias();
+if(id === 'admin') renderAdmin();
+if(id === 'dashboard') updateDashboardProfile();
+if(id === 'inventario') renderInventario();
+if(id === 'especialidades') renderEspecialidades();
+if(id === 'comunicaciones') renderComunicaciones();
+}
+function toggleSubmenu(el) { el.parentElement.classList.toggle('open'); }
+function loadList(type, filter) {
+currentListType = type; currentFilter = filter;
+document.getElementById('listTitle').innerText = `${type.toUpperCase()} - ${filter}`;
+document.getElementById('pageTitle').innerText = `${type.toUpperCase()} - ${filter}`;
+showSection('listView'); renderTable();
+}
+function renderTable() {
+const tbody = document.getElementById('tableBody');
+const thead = document.getElementById('tableHead');
+tbody.innerHTML = '';
+thead.innerHTML = '<tr><th>FOTO</th><th>NOMBRE</th><th>C.I.</th><th>CATEGORÍA</th><th>ESTADO</th><th>ACCIONES</th></tr>';
+const data = db[currentListType + 's'] || [];
+const filtered = data.filter(item => item.categoria === currentFilter);
+filtered.forEach(item => {
+const statusClass = item.estado === 'Activo' ? 'bg-active' : 'bg-inactive';
+const foto = item.foto || 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 30 30\'><rect fill=\'%23000\' width=\'30\' height=\'30\'/><circle cx=\'15\' cy=\'12\' r=\'6\' fill=\'%238B7D6B\'/></svg>';
+let accionesHtml = '';
+if(currentListType === 'alumno' || currentListType === 'rescatista') {
+accionesHtml = `<button class="btn-action btn-hv" style="padding:4px 8px;font-size:0.7rem;" onclick="openHojaVida('${item.id}', '${currentListType}')"><i class="fas fa-id-card"></i> HV</button>
+<button class="btn-action" style="padding:4px 8px;font-size:0.7rem;" onclick="editRecord('${item.id}')">EDITAR</button>
+<button class="btn-action btn-danger" style="padding:4px 8px;font-size:0.7rem;" onclick="deleteRecord('${item.id}')">BAJA</button>`;
+} else {
+accionesHtml = `<button class="btn-action" style="padding:4px 8px;font-size:0.7rem;" onclick="editRecord('${item.id}')">EDITAR</button>
+<button class="btn-action btn-danger" style="padding:4px 8px;font-size:0.7rem;" onclick="deleteRecord('${item.id}')">BAJA</button>`;
+}
+tbody.innerHTML += `<tr>
+<td><div style="width:40px;height:40px;background:#333;border-radius:50%;overflow:hidden;border:2px solid var(--coyote);"><img src="${foto}" style="width:100%;height:100%;object-fit:cover;"></div></td>
+<td>${item.nombre}</td>
+<td>${item.ci}</td>
+<td>${item.categoria}</td>
+<td><span class="badge-status ${statusClass}">${item.estado}</span></td>
+<td style="display:flex;gap:4px;flex-wrap:wrap;">${accionesHtml}</td>
+</tr>`;
+});
+}
+function filterTable(query) {
+document.querySelectorAll('#tableBody tr').forEach(row => { row.style.display = row.innerText.toLowerCase().includes(query.toLowerCase()) ? '' : 'none'; });
+}
+function openAddModal() {
+editingId = null;
+document.getElementById('modalTitle').innerText = `AGREGAR ${currentListType.toUpperCase()}`;
+const catSelect = document.getElementById('f_categoria'); catSelect.innerHTML = '';
+if(currentListType === 'alumno') ['Primer Año', 'Segundo Año', 'Tercer Año'].forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.text = o; if(o === currentFilter) opt.selected = true; catSelect.appendChild(opt); });
+else if(currentListType === 'rescatista') ['Inicial', 'Segundo', 'Primero', 'Máster', 'Comando'].forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.text = o; if(o === currentFilter) opt.selected = true; catSelect.appendChild(opt); });
+else if(currentListType === 'militar') {
+const grados = currentFilter === 'Grados' ? ['Sargento Inicial', 'Sargento Segundo', 'Sargento Primero', 'Suboficial Inicial', 'Suboficial Segundo', 'Suboficial Primero', 'Suboficial Maestre', 'Suboficial Mayor'] : ['Subteniente', 'Teniente', 'Capitán'];
+grados.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.text = o; catSelect.appendChild(opt); });
+}
+document.getElementById('f_foto_preview').src = 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 150 150\'><rect fill=\'%23000\' width=\'150\' height=\'150\'/><circle cx=\'75\' cy=\'60\' r=\'30\' fill=\'%238B7D6B\'/></svg>';
+document.getElementById('f_nombre').value = '';
+document.getElementById('f_ci').value = '';
+document.getElementById('f_telefono').value = '';
+document.getElementById('f_ingreso').value = '';
+document.getElementById('f_estado').value = 'Activo';
+document.getElementById('modalForm').classList.add('active');
+}
+function editRecord(id) {
+const item = db[currentListType + 's'].find(x => x.id === id); if(!item) return;
+editingId = id;
+document.getElementById('f_nombre').value = item.nombre;
+document.getElementById('f_ci').value = item.ci;
+document.getElementById('f_telefono').value = item.telefono || '';
+document.getElementById('f_ingreso').value = item.ingreso || '';
+document.getElementById('f_categoria').value = item.categoria;
+document.getElementById('f_estado').value = item.estado;
+document.getElementById('f_foto_preview').src = item.foto || 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 150 150\'><rect fill=\'%23000\' width=\'150\' height=\'150\'/><circle cx=\'75\' cy=\'60\' r=\'30\' fill=\'%238B7D6B\'/></svg>';
+document.getElementById('modalForm').classList.add('active');
+}
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function previewFoto(input) {
+if(input.files && input.files[0]) {
+const reader = new FileReader();
+reader.onload = function(e) { document.getElementById('f_foto_preview').src = e.target.result; };
+reader.readAsDataURL(input.files[0]);
+}
+}
+function saveRecord() {
+const nombre = document.getElementById('f_nombre').value;
+const ci = document.getElementById('f_ci').value;
+if(!nombre || !ci) { alert('Nombre y C.I. son obligatorios'); return; }
+const fotoSrc = document.getElementById('f_foto_preview').src;
+const foto = fotoSrc.includes('svg') ? '' : fotoSrc;
+const record = { id: editingId || Date.now().toString(), nombre, ci, telefono: document.getElementById('f_telefono').value, ingreso: document.getElementById('f_ingreso').value, categoria: document.getElementById('f_categoria').value, estado: document.getElementById('f_estado').value, foto };
+const listKey = currentListType + 's';
+if(editingId) { const idx = db[listKey].findIndex(x => x.id === editingId); if(db[listKey][idx].hvData) record.hvData = db[listKey][idx].hvData; db[listKey][idx] = record; } else { db[listKey].push(record); }
+saveDB(); closeModal('modalForm'); renderTable(); alert('✓ Registro guardado');
+}
+function deleteRecord(id) { if(confirm('¿Confirmar baja?')) { db[currentListType + 's'] = db[currentListType + 's'].filter(x => x.id !== id); saveDB(); renderTable(); } }
+// HOJA DE VIDA
+function openHojaVida(id, type) {
+currentHvId = id; currentHvType = type;
+const list = db[type + 's'];
+const item = list.find(x => x.id === id);
+if(!item) return;
+hvTempData = item.hvData || { lugarNac: '', email: '', sangre: '', civil: '', emergencia: '', cursos: [], certificaciones: '', capacitaciones: '', competencias: '', operaciones: [], galeria: [], documentos: [], historial: [], especialidades: [] };
+document.getElementById('hvModalTitle').textContent = item.nombre.toUpperCase();
+document.getElementById('hvNombre').textContent = item.nombre.toUpperCase();
+document.getElementById('hvNivel').textContent = type.toUpperCase() + ' - ' + item.categoria.toUpperCase();
+document.getElementById('hvCi').textContent = item.ci;
+document.getElementById('hvIngreso').textContent = item.ingreso || '--';
+document.getElementById('hvEstado').textContent = item.estado.toUpperCase();
+document.getElementById('hvTelefono').textContent = item.telefono || '--';
+document.getElementById('hvPhoto').src = item.foto || 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'><rect fill=\'%23000\' width=\'200\' height=\'200\'/><circle cx=\'100\' cy=\'80\' r=\'40\' fill=\'%238B7D6B\'/></svg>';
+document.getElementById('hv_f_nombre').value = item.nombre;
+document.getElementById('hv_f_ci').value = item.ci;
+document.getElementById('hv_f_nacimiento').value = hvTempData.nacimiento || '';
+document.getElementById('hv_f_lugar_nac').value = hvTempData.lugarNac || '';
+document.getElementById('hv_f_telefono').value = item.telefono || '';
+document.getElementById('hv_f_email').value = hvTempData.email || '';
+document.getElementById('hv_f_direccion').value = item.direccion || '';
+document.getElementById('hv_f_sangre').value = hvTempData.sangre || '';
+document.getElementById('hv_f_civil').value = hvTempData.civil || '';
+document.getElementById('hv_f_emergencia').value = hvTempData.emergencia || '';
+document.getElementById('hv_f_observaciones').value = item.observaciones || '';
+document.getElementById('hv_f_cursos').value = hvTempData.cursosTexto || '';
+document.getElementById('hv_f_certificaciones').value = hvTempData.certificaciones || '';
+document.getElementById('hv_f_capacitaciones').value = hvTempData.capacitaciones || '';
+document.getElementById('hv_f_competencias').value = hvTempData.competencias || '';
+const espContainer = document.getElementById('hvEspCheckboxes');
+espContainer.innerHTML = '';
+ESPECIALIDADES.forEach(esp => {
+const checked = hvTempData.especialidades && hvTempData.especialidades.includes(esp.nombre) ? 'checked' : '';
+espContainer.innerHTML += `<label style="display: flex; align-items: center; gap: 8px; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); cursor: pointer;">
+<input type="checkbox" class="hv-esp-check" value="${esp.nombre}" ${checked}> <i class="fas ${esp.icono}" style="color: var(--rescue-orange);"></i> ${esp.nombre}
+</label>`;
+});
+renderHvCursos(); renderHvOperaciones(); renderHvGallery(); renderHvDocs(); renderHvTimeline();
+switchHvTab('datos', document.querySelector('.hv-tab'));
+document.getElementById('modalHV').classList.add('active');
+}
+function switchHvTab(tabName, btn) {
+document.querySelectorAll('#modalHV .hv-tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('#modalHV .hv-tab-content').forEach(t => t.classList.remove('active'));
+if(btn) btn.classList.add('active');
+document.getElementById('hv-tab-' + tabName).classList.add('active');
+}
+function updateHvPhoto(input) {
+if (input.files && input.files[0]) {
+const reader = new FileReader();
+reader.onload = function(e) {
+document.getElementById('hvPhoto').src = e.target.result;
+const list = db[currentHvType + 's'];
+const item = list.find(x => x.id === currentHvId);
+if(item) item.foto = e.target.result;
+};
+reader.readAsDataURL(input.files[0]);
+}
+}
+function addCursoCert() {
+const nombre = document.getElementById('newCursoNombre').value;
+if(!nombre) { alert('Ingrese el nombre del curso'); return; }
+hvTempData.cursos.push({ nombre, institucion: document.getElementById('newCursoInstitucion').value, inicio: document.getElementById('newCursoInicio').value, fin: document.getElementById('newCursoFin').value });
+['newCursoNombre','newCursoInstitucion','newCursoInicio','newCursoFin'].forEach(id => document.getElementById(id).value = '');
+renderHvCursos();
+}
+function renderHvCursos() {
+const list = document.getElementById('hvCursosList');
+list.innerHTML = '';
+(hvTempData.cursos || []).forEach((c, i) => {
+list.innerHTML += `<div style="padding: 12px; background: rgba(0,0,0,0.3); border-left: 3px solid var(--rescue-orange); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+<div><strong style="color: var(--coyote);">${c.nombre}</strong><br><small style="color: var(--text-muted);">${c.institucion || '-'} | ${c.inicio || '--'} ${c.fin ? ' → ' + c.fin : ''}</small></div>
+<button class="btn-action btn-danger" style="padding: 4px 8px; font-size: 0.7rem;" onclick="removeCurso(${i})">X</button>
+</div>`;
+});
+}
+function removeCurso(i) { hvTempData.cursos.splice(i, 1); renderHvCursos(); }
+function addOperacion() {
+const codigo = document.getElementById('newOpCodigo').value;
+if(!codigo) { alert('Ingrese el código'); return; }
+hvTempData.operaciones.push({ codigo, fecha: document.getElementById('newOpFecha').value, tipo: document.getElementById('newOpTipo').value, lugar: document.getElementById('newOpLugar').value, funcion: document.getElementById('newOpFuncion').value });
+['newOpCodigo','newOpFecha','newOpLugar','newOpFuncion'].forEach(id => document.getElementById(id).value = '');
+renderHvOperaciones();
+}
+function renderHvOperaciones() {
+const list = document.getElementById('hvOperacionesList');
+list.innerHTML = '';
+(hvTempData.operaciones || []).forEach((o, i) => {
+list.innerHTML += `<div style="padding: 12px; background: rgba(0,0,0,0.3); border-left: 3px solid var(--tactical-green); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+<div><strong style="color: var(--rescue-orange);">${o.codigo}</strong> - ${o.tipo}<br><small style="color: var(--text-muted);">${o.fecha || '--'} | ${o.lugar || '-'}</small></div>
+<button class="btn-action btn-danger" style="padding: 4px 8px; font-size: 0.7rem;" onclick="removeOp(${i})">X</button>
+</div>`;
+});
+}
+function removeOp(i) { hvTempData.operaciones.splice(i, 1); renderHvOperaciones(); }
+function uploadHvGallery(input) {
+if(!input.files) return;
+Array.from(input.files).forEach(file => {
+const reader = new FileReader();
+reader.onload = function(e) { hvTempData.galeria.push({ data: e.target.result, name: file.name }); renderHvGallery(); };
+reader.readAsDataURL(file);
+});
+input.value = '';
+}
+function renderHvGallery() {
+const gal = document.getElementById('hvGallery');
+gal.innerHTML = '';
+(hvTempData.galeria || []).forEach((g, i) => {
+gal.innerHTML += `<div class="hv-gallery-item"><img src="${g.data}"><button class="remove-btn" onclick="removeGallery(${i})">X</button></div>`;
+});
+}
+function removeGallery(i) { hvTempData.galeria.splice(i, 1); renderHvGallery(); }
+function uploadHvDocs(input) {
+if(!input.files) return;
+Array.from(input.files).forEach(file => {
+const reader = new FileReader();
+reader.onload = function(e) { hvTempData.documentos.push({ data: e.target.result, name: file.name, type: file.type }); renderHvDocs(); };
+reader.readAsDataURL(file);
+});
+input.value = '';
+}
+function renderHvDocs() {
+const list = document.getElementById('hvDocsList');
+list.innerHTML = '';
+(hvTempData.documentos || []).forEach((d, i) => {
+const icon = d.type.includes('pdf') ? 'fa-file-pdf pdf' : (d.type.includes('word') ? 'fa-file-word word' : 'fa-file default');
+list.innerHTML += `<div class="file-item">
+<div class="file-item-info">
+<div class="file-icon ${icon}"><i class="fas ${d.type.includes('pdf') ? 'fa-file-pdf' : d.type.includes('word') ? 'fa-file-word' : 'fa-file'}"></i></div>
+<div><div class="file-name">${d.name}</div></div>
+</div>
+<div style="display: flex; gap: 5px;">
+<a href="${d.data}" download="${d.name}" class="btn-action" style="padding: 4px 8px; font-size: 0.7rem; text-decoration: none;"><i class="fas fa-download"></i></a>
+<button class="btn-action btn-danger" style="padding: 4px 8px; font-size: 0.7rem;" onclick="removeDoc(${i})">X</button>
+</div>
+</div>`;
+});
+}
+function removeDoc(i) { hvTempData.documentos.splice(i, 1); renderHvDocs(); }
+function addHistorial() {
+const titulo = document.getElementById('newHistTitulo').value;
+if(!titulo) { alert('Ingrese un título'); return; }
+hvTempData.historial.push({ fecha: document.getElementById('newHistFecha').value, tipo: document.getElementById('newHistTipo').value, titulo, detalles: document.getElementById('newHistDetalles').value });
+['newHistFecha','newHistTitulo','newHistDetalles'].forEach(id => document.getElementById(id).value = '');
+renderHvTimeline();
+}
+function renderHvTimeline() {
+const tl = document.getElementById('hvTimeline');
+tl.innerHTML = '';
+const sorted = [...(hvTempData.historial || [])].sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0));
+sorted.forEach(h => {
+tl.innerHTML += `<div class="hv-timeline-item">
+<div class="hv-timeline-date">${h.fecha ? new Date(h.fecha).toLocaleDateString('es-ES', {year:'numeric', month:'long', day:'numeric'}) : 'SIN FECHA'} • ${h.tipo}</div>
+<div class="hv-timeline-title">${h.titulo}</div>
+<div class="hv-timeline-desc">${h.detalles || ''}</div>
+</div>`;
+});
+if(sorted.length === 0) tl.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">Sin eventos</p>';
+}
+function saveHojaVida() {
+const list = db[currentHvType + 's'];
+const item = list.find(x => x.id === currentHvId);
+if(!item) return;
+const especialidades = [];
+document.querySelectorAll('.hv-esp-check:checked').forEach(cb => especialidades.push(cb.value));
+item.nombre = document.getElementById('hv_f_nombre').value;
+item.ci = document.getElementById('hv_f_ci').value;
+item.telefono = document.getElementById('hv_f_telefono').value;
+item.observaciones = document.getElementById('hv_f_observaciones').value;
+item.especialidades = especialidades;
+item.hvData = { ...hvTempData, nacimiento: document.getElementById('hv_f_nacimiento').value, cursosTexto: document.getElementById('hv_f_cursos').value, certificaciones: document.getElementById('hv_f_certificaciones').value, capacitaciones: document.getElementById('hv_f_capacitaciones').value, competencias: document.getElementById('hv_f_competencias').value, lugarNac: document.getElementById('hv_f_lugar_nac').value, email: document.getElementById('hv_f_email').value, sangre: document.getElementById('hv_f_sangre').value, civil: document.getElementById('hv_f_civil').value, emergencia: document.getElementById('hv_f_emergencia').value };
+saveDB(); closeModal('modalHV'); renderTable(); alert('✓ Hoja de vida guardada');
+}
+// ESPECIALIDADES
+function renderEspecialidades() {
+const container = document.getElementById('espList');
+container.innerHTML = '';
+ESPECIALIDADES.forEach((esp, idx) => {
+const data = db.especialidadesData[esp.nombre] || { docs: [], videos: [], audio: [], fotos: [] };
+const count = db.rescatistas.filter(r => r.especialidades && r.especialidades.includes(esp.nombre)).length;
+container.innerHTML += `<div class="esp-card" onclick="openEspDetalle(${idx})">
+<div class="esp-icon"><i class="fas ${esp.icono}"></i></div>
+<div class="esp-name">${esp.nombre}</div>
+<div class="esp-desc">${esp.desc}</div>
+<div class="esp-stats">
+<span><i class="fas fa-users"></i> ${count}</span>
+<span><i class="fas fa-file"></i> ${data.docs.length}</span>
+<span><i class="fas fa-video"></i> ${data.videos.length}</span>
+<span><i class="fas fa-image"></i> ${data.fotos.length}</span>
+</div>
+</div>`;
+});
+}
+function openEspDetalle(idx) {
+currentEspId = idx;
+const esp = ESPECIALIDADES[idx];
+const data = db.especialidadesData[esp.nombre] || { docs: [], videos: [], audio: [], fotos: [] };
+document.getElementById('espDetalleNombre').textContent = esp.nombre;
+document.getElementById('espDetalleIcono').className = `fas ${esp.icono}`;
+document.getElementById('espDetalleTitulo').textContent = esp.nombre;
+document.getElementById('espDetalleDesc').textContent = esp.desc;
+document.getElementById('espDetalleCount').textContent = db.rescatistas.filter(r => r.especialidades && r.especialidades.includes(esp.nombre)).length;
+document.getElementById('espDetalleDocs').textContent = data.docs.length;
+document.getElementById('espDetalleVideos').textContent = data.videos.length;
+document.getElementById('espDetalleAudio').textContent = data.audio.length;
+document.getElementById('espDetalleFotos').textContent = data.fotos.length;
+renderEspDocs(); renderEspVideos(); renderEspAudio(); renderEspFotos();
+switchEspTab('info', document.querySelector('.esp-tab'));
+document.getElementById('modalEspDetalle').classList.add('active');
+}
+function switchEspTab(tabName, btn) {
+document.querySelectorAll('.esp-tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.esp-tab-content').forEach(t => t.classList.remove('active'));
+if(btn) btn.classList.add('active');
+document.getElementById('esp-tab-' + tabName).classList.add('active');
+}
+function uploadEspFile(type, input) {
+if(!input.files) return;
+const esp = ESPECIALIDADES[currentEspId];
+if(!db.especialidadesData[esp.nombre]) db.especialidadesData[esp.nombre] = { docs: [], videos: [], audio: [], fotos: [] };
+Array.from(input.files).forEach(file => {
+const reader = new FileReader();
+reader.onload = function(e) {
+const fileInfo = { name: file.name, type: file.type, size: file.size, data: e.target.result, fecha: new Date().toISOString() };
+db.especialidadesData[esp.nombre][type].push(fileInfo);
+if(type === 'docs') renderEspDocs();
+else if(type === 'videos') renderEspVideos();
+else if(type === 'audio') renderEspAudio();
+else if(type === 'fotos') renderEspFotos();
+saveDB();
+};
+reader.readAsDataURL(file);
+});
+input.value = '';
+}
+function renderEspDocs() {
+const esp = ESPECIALIDADES[currentEspId];
+const docs = db.especialidadesData[esp.nombre]?.docs || [];
+const list = document.getElementById('espDocsList');
+list.innerHTML = '';
+if(docs.length === 0) { list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px;">Sin documentos</p>'; return; }
+docs.forEach((d, i) => {
+const icon = d.type.includes('pdf') ? 'fa-file-pdf pdf' : 'fa-file-word word';
+list.innerHTML += `<div class="file-item">
+<div class="file-item-info">
+<div class="file-icon ${icon}"><i class="fas ${d.type.includes('pdf') ? 'fa-file-pdf' : 'fa-file-word'}"></i></div>
+<div><div class="file-name">${d.name}</div></div>
+</div>
+<div style="display: flex; gap: 5px;">
+<a href="${d.data}" download="${d.name}" class="btn-action" style="padding: 4px 8px; font-size: 0.7rem; text-decoration: none;"><i class="fas fa-download"></i></a>
+<button class="btn-action btn-danger" style="padding: 4px 8px; font-size: 0.7rem;" onclick="removeEspFile('docs', ${i})"><i class="fas fa-trash"></i></button>
+</div>
+</div>`;
+});
+}
+function renderEspVideos() {
+const esp = ESPECIALIDADES[currentEspId];
+const videos = db.especialidadesData[esp.nombre]?.videos || [];
+const list = document.getElementById('espVideosList');
+list.innerHTML = '';
+if(videos.length === 0) { list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px;">Sin videos</p>'; return; }
+videos.forEach((v, i) => {
+list.innerHTML += `<div class="file-item" style="cursor: pointer;" onclick="playEspVideo(${i})">
+<div class="file-item-info">
+<div class="file-icon video"><i class="fas fa-play-circle"></i></div>
+<div><div class="file-name">${v.name}</div></div>
+</div>
+<button class="btn-action btn-danger" style="padding: 4px 8px; font-size: 0.7rem;" onclick="event.stopPropagation(); removeEspFile('videos', ${i})"><i class="fas fa-trash"></i></button>
+</div>`;
+});
+}
+function playEspVideo(idx) {
+const esp = ESPECIALIDADES[currentEspId];
+const video = db.especialidadesData[esp.nombre].videos[idx];
+document.getElementById('espVideoPlayer').style.display = 'block';
+document.getElementById('espVideoElement').src = video.data;
+}
+function renderEspAudio() {
+const esp = ESPECIALIDADES[currentEspId];
+const audio = db.especialidadesData[esp.nombre]?.audio || [];
+const list = document.getElementById('espAudioList');
+list.innerHTML = '';
+if(audio.length === 0) { list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px;">Sin audio</p>'; return; }
+audio.forEach((a, i) => {
+list.innerHTML += `<div class="file-item" style="cursor: pointer;" onclick="playEspAudio(${i})">
+<div class="file-item-info">
+<div class="file-icon audio"><i class="fas fa-music"></i></div>
+<div><div class="file-name">${a.name}</div></div>
+</div>
+<button class="btn-action btn-danger" style="padding: 4px 8px; font-size: 0.7rem;" onclick="event.stopPropagation(); removeEspFile('audio', ${i})"><i class="fas fa-trash"></i></button>
+</div>`;
+});
+}
+function playEspAudio(idx) {
+const esp = ESPECIALIDADES[currentEspId];
+const audio = db.especialidadesData[esp.nombre].audio[idx];
+document.getElementById('espAudioPlayer').style.display = 'block';
+document.getElementById('espAudioName').textContent = audio.name;
+document.getElementById('espAudioElement').src = audio.data;
+}
+function renderEspFotos() {
+const esp = ESPECIALIDADES[currentEspId];
+const fotos = db.especialidadesData[esp.nombre]?.fotos || [];
+const grid = document.getElementById('espFotosList');
+grid.innerHTML = '';
+if(fotos.length === 0) { grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px; grid-column: span 4;">Sin fotografías</p>'; return; }
+fotos.forEach((f, i) => {
+grid.innerHTML += `<div class="media-item"><img src="${f.data}"><button class="remove-btn" onclick="removeEspFile('fotos', ${i})">X</button></div>`;
+});
+}
+function removeEspFile(type, idx) {
+const esp = ESPECIALIDADES[currentEspId];
+db.especialidadesData[esp.nombre][type].splice(idx, 1);
+saveDB();
+if(type === 'docs') renderEspDocs();
+else if(type === 'videos') renderEspVideos();
+else if(type === 'audio') renderEspAudio();
+else if(type === 'fotos') renderEspFotos();
+}
+// INVENTARIO
+function renderInventario() {
+const tbody = document.getElementById('inventarioBody'); tbody.innerHTML = '';
+const items = db.inventario || [];
+document.getElementById('invTotal').textContent = items.length;
+document.getElementById('invOptimo').textContent = items.filter(i => i.estado === 'Óptimo').length;
+document.getElementById('invMantenimiento').textContent = items.filter(i => i.estado === 'En mantenimiento').length;
+document.getElementById('invFuera').textContent = items.filter(i => i.estado === 'Fuera de servicio').length;
+document.getElementById('statInventario').textContent = items.length;
+const search = document.getElementById('invSearch')?.value.toLowerCase() || '';
+const filterCat = document.getElementById('invFilterCat')?.value || '';
+const filterEstado = document.getElementById('invFilterEstado')?.value || '';
+const filterUbic = document.getElementById('invFilterUbic')?.value || '';
+const filtered = items.filter(item => {
+const matchSearch = !search || item.nombre.toLowerCase().includes(search) || item.codigo.toLowerCase().includes(search);
+return matchSearch && (!filterCat || item.categoria === filterCat) && (!filterEstado || item.estado === filterEstado) && (!filterUbic || item.ubicacion === filterUbic);
+});
+if(filtered.length === 0) { tbody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 40px; color: var(--text-muted);">No hay material registrado</td></tr>`; return; }
+filtered.forEach(item => {
+const estadoClass = { 'Óptimo': 'bg-active', 'Bueno': 'bg-active', 'Regular': 'bg-warning', 'En mantenimiento': 'bg-info', 'Fuera de servicio': 'bg-danger' }[item.estado] || 'bg-active';
+const mantDate = item.ultimoMantenimiento ? new Date(item.ultimoMantenimiento).toLocaleDateString('es-ES') : '--';
+tbody.innerHTML += `<tr>
+<td><strong style="color: var(--rescue-orange); font-family: 'Share Tech Mono'; font-size: 0.85rem;">${item.codigo}</strong></td>
+<td><div class="inv-item-img"><i class="fas fa-box"></i></div></td>
+<td><strong>${item.nombre}</strong></td>
+<td>${item.categoria}</td>
+<td>${item.marca || '-'}</td>
+<td><span class="inv-quantity">${item.cantidad}</span></td>
+<td><span class="badge-status ${estadoClass}">${item.estado}</span></td>
+<td>${item.ubicacion}</td>
+<td style="font-family: 'Share Tech Mono'; font-size: 0.85rem;">${mantDate}</td>
+<td>
+<button class="btn-action" style="padding:4px 8px;font-size:0.7rem;" onclick="openInvDetalle('${item.id}')"><i class="fas fa-eye"></i></button>
+<button class="btn-action btn-orange" style="padding:4px 8px;font-size:0.7rem;" onclick="editInventarioDirect('${item.id}')"><i class="fas fa-edit"></i></button>
+<button class="btn-action btn-danger" style="padding:4px 8px;font-size:0.7rem;" onclick="deleteInventarioDirect('${item.id}')"><i class="fas fa-trash"></i></button>
+</td>
+</tr>`;
+});
+}
+function filterInventario() { renderInventario(); }
+function openInventarioModal() {
+invEditingId = null;
+document.getElementById('invModalTitle').textContent = 'AGREGAR MATERIAL';
+['inv_codigo','inv_nombre','inv_marca','inv_modelo','inv_responsable','inv_observaciones'].forEach(id => document.getElementById(id).value = '');
+document.getElementById('inv_categoria').value = '';
+document.getElementById('inv_cantidad').value = '1';
+document.getElementById('inv_estado').value = 'Óptimo';
+document.getElementById('inv_ubicacion').value = 'Almacén Principal';
+document.getElementById('inv_ingreso').value = new Date().toISOString().split('T')[0];
+document.getElementById('inv_mantenimiento').value = '';
+document.getElementById('inv_proxMant').value = '';
+document.getElementById('modalInventario').classList.add('active');
+}
+function saveInventario() {
+const codigo = document.getElementById('inv_codigo').value.trim();
+const nombre = document.getElementById('inv_nombre').value.trim();
+const categoria = document.getElementById('inv_categoria').value;
+const cantidad = parseInt(document.getElementById('inv_cantidad').value);
+if(!codigo || !nombre || !categoria) { alert('Código, nombre y categoría son obligatorios'); return; }
+const record = {
+id: invEditingId || Date.now().toString(), codigo, nombre, categoria,
+marca: document.getElementById('inv_marca').value, modelo: document.getElementById('inv_modelo').value, cantidad,
+estado: document.getElementById('inv_estado').value, ubicacion: document.getElementById('inv_ubicacion').value,
+fechaIngreso: document.getElementById('inv_ingreso').value, ultimoMantenimiento: document.getElementById('inv_mantenimiento').value,
+proximoMantenimiento: document.getElementById('inv_proxMant').value, responsable: document.getElementById('inv_responsable').value,
+observaciones: document.getElementById('inv_observaciones').value,
+mantenimiento: invEditingId ? (db.inventario.find(x => x.id === invEditingId)?.mantenimiento || []) : []
+};
+if(invEditingId) { const idx = db.inventario.findIndex(x => x.id === invEditingId); db.inventario[idx] = record; } else { db.inventario.push(record); }
+saveDB(); closeModal('modalInventario'); renderInventario(); alert('✓ Material registrado');
+}
+function openInvDetalle(id) {
+currentInvId = id;
+const item = db.inventario.find(x => x.id === id); if(!item) return;
+document.getElementById('invDetalleNombre').textContent = item.nombre;
+document.getElementById('invDetalleCodigo').textContent = 'CÓDIGO: ' + item.codigo;
+document.getElementById('invDetalleCat').textContent = item.categoria;
+document.getElementById('invDetalleMarca').textContent = (item.marca || '-') + (item.modelo ? ' / ' + item.modelo : '');
+document.getElementById('invDetalleCant').textContent = item.cantidad;
+document.getElementById('invDetalleEstado').innerHTML = `<span class="badge-status ${item.estado === 'Óptimo' || item.estado === 'Bueno' ? 'bg-active' : item.estado === 'Regular' ? 'bg-warning' : item.estado === 'En mantenimiento' ? 'bg-info' : 'bg-danger'}">${item.estado}</span>`;
+document.getElementById('invDetalleUbic').textContent = item.ubicacion;
+document.getElementById('invDetalleResp').textContent = item.responsable || '--';
+document.getElementById('invDetalleIng').textContent = item.fechaIngreso ? new Date(item.fechaIngreso).toLocaleDateString('es-ES') : '--';
+document.getElementById('invDetalleMant').textContent = item.ultimoMantenimiento ? new Date(item.ultimoMantenimiento).toLocaleDateString('es-ES') : '--';
+document.getElementById('invDetalleObs').textContent = item.observaciones || 'Sin observaciones.';
+renderMantLog(item);
+document.getElementById('modalInvDetalle').classList.add('active');
+}
+function renderMantLog(item) {
+const log = document.getElementById('invMantLog'); log.innerHTML = '';
+const mants = item.mantenimiento || [];
+if(mants.length === 0) { log.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">Sin registros</p>'; return; }
+[...mants].sort((a, b) => new Date(b.fecha || 0) - new Date(a.fecha || 0)).forEach(m => {
+log.innerHTML += `<div class="maintenance-entry">
+<div class="m-date"><i class="fas fa-calendar"></i> ${m.fecha ? new Date(m.fecha).toLocaleDateString('es-ES') : 'SIN FECHA'} • <span class="badge-status bg-info">${m.tipo || 'Mant.'}</span></div>
+<div class="m-desc">${m.descripcion || 'Sin descripción'}</div>
+<div class="m-resp"><i class="fas fa-user"></i> ${m.responsable || '-'} ${m.costo ? '• Bs. ' + m.costo : ''}</div>
+</div>`;
+});
+}
+function openMantForm() {
+document.getElementById('invMantForm').style.display = 'block';
+document.getElementById('newMantFecha').value = new Date().toISOString().split('T')[0];
+document.getElementById('newMantDesc').value = '';
+document.getElementById('newMantResp').value = '';
+document.getElementById('newMantCosto').value = '';
+}
+function closeMantForm() { document.getElementById('invMantForm').style.display = 'none'; }
+function saveMantEntry() {
+const descripcion = document.getElementById('newMantDesc').value;
+if(!descripcion) { alert('Ingrese una descripción'); return; }
+const item = db.inventario.find(x => x.id === currentInvId); if(!item) return;
+if(!item.mantenimiento) item.mantenimiento = [];
+item.mantenimiento.push({ fecha: document.getElementById('newMantFecha').value, tipo: document.getElementById('newMantTipo').value, descripcion, responsable: document.getElementById('newMantResp').value, costo: parseFloat(document.getElementById('newMantCosto').value) || 0 });
+item.ultimoMantenimiento = document.getElementById('newMantFecha').value;
+saveDB(); closeMantForm(); renderMantLog(item); alert('✓ Mantenimiento registrado');
+}
+function editInventarioItem() { closeModal('modalInvDetalle'); editInventarioDirect(currentInvId); }
+function editInventarioDirect(id) {
+const item = db.inventario.find(x => x.id === id); if(!item) return;
+invEditingId = id;
+document.getElementById('invModalTitle').textContent = 'EDITAR: ' + item.codigo;
+document.getElementById('inv_codigo').value = item.codigo;
+document.getElementById('inv_nombre').value = item.nombre;
+document.getElementById('inv_categoria').value = item.categoria;
+document.getElementById('inv_marca').value = item.marca || '';
+document.getElementById('inv_modelo').value = item.modelo || '';
+document.getElementById('inv_cantidad').value = item.cantidad;
+document.getElementById('inv_estado').value = item.estado;
+document.getElementById('inv_ubicacion').value = item.ubicacion;
+document.getElementById('inv_ingreso').value = item.fechaIngreso || '';
+document.getElementById('inv_mantenimiento').value = item.ultimoMantenimiento || '';
+document.getElementById('inv_proxMant').value = item.proximoMantenimiento || '';
+document.getElementById('inv_responsable').value = item.responsable || '';
+document.getElementById('inv_observaciones').value = item.observaciones || '';
+document.getElementById('modalInventario').classList.add('active');
+}
+function deleteInventarioItem() { if(confirm('¿Eliminar?')) { db.inventario = db.inventario.filter(x => x.id !== currentInvId); saveDB(); closeModal('modalInvDetalle'); renderInventario(); } }
+function deleteInventarioDirect(id) { if(confirm('¿Eliminar?')) { db.inventario = db.inventario.filter(x => x.id !== id); saveDB(); renderInventario(); } }
+function exportInventario() {
+const items = db.inventario || [];
+if(items.length === 0) { alert('No hay datos'); return; }
+let csv = 'CÓDIGO,NOMBRE,CATEGORÍA,MARCA,MODELO,CANTIDAD,ESTADO,UBICACIÓN\n';
+items.forEach(i => { csv += `"${i.codigo}","${i.nombre}","${i.categoria}","${i.marca || ''}","${i.modelo || ''}",${i.cantidad},"${i.estado}","${i.ubicacion}"\n`; });
+const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'inventario_sar_fab_' + new Date().toISOString().split('T')[0] + '.csv';
+link.click();
+}
+function renderMaterias() {
+const container = document.getElementById('materiasContainer'); container.innerHTML = '';
+db.materias.forEach(m => {
+container.innerHTML += `<div class="stat-card"><div class="stat-label">${m.nombre}</div><div style="font-size:0.8rem; color:#666; margin:10px 0;">${m.anio} | ${m.instructor}</div><p style="font-size:0.9rem; margin-bottom:15px;">${m.desc || 'Sin descripción'}</p><button class="btn-action btn-danger" onclick="deleteMateria('${m.id}')">ELIMINAR</button></div>`;
+});
+}
+function openMateriaModal() { document.getElementById('m_nombre').value = ''; document.getElementById('m_desc').value = ''; document.getElementById('m_instructor').value = ''; document.getElementById('modalMateria').classList.add('active'); }
+function saveMateria() {
+const nombre = document.getElementById('m_nombre').value;
+if(!nombre) { alert('Nombre obligatorio'); return; }
+db.materias.push({ id: Date.now().toString(), nombre, anio: document.getElementById('m_anio').value, instructor: document.getElementById('m_instructor').value, desc: document.getElementById('m_desc').value });
+saveDB(); closeModal('modalMateria'); renderMaterias();
+}
+function deleteMateria(id) { if(confirm('¿Eliminar?')) { db.materias = db.materias.filter(m => m.id !== id); saveDB(); renderMaterias(); } }
+function renderAttendance() {
+const tbody = document.getElementById('attendanceBody'); tbody.innerHTML = '';
+document.getElementById('currentDate').innerText = new Date().toLocaleDateString('es-ES');
+const allPeople = [...db.alumnos, ...db.rescatistas, ...db.militares].filter(p => p.estado === 'Activo');
+allPeople.forEach(p => { tbody.innerHTML += `<tr><td>${p.nombre}</td><td>${p.categoria}</td><td><input type="time" class="tactical-input" style="width:100px;padding:5px;" value="07:55"></td><td><select class="tactical-input" style="width:120px;padding:5px;"><option>PRESENTE</option><option>ATRASO</option><option>FALTA</option></select></td><td><input type="text" class="tactical-input" placeholder="Obs..." style="padding:5px;"></td></tr>`; });
+}
+function saveAttendance() { alert('✓ Asistencia registrada'); }
+// ADMIN
+function renderAdmin() {
+const users = db.users || [];
+document.getElementById('statUsers').textContent = users.length;
+document.getElementById('statAdmins').textContent = users.filter(u => u.role === 'Administrador General').length;
+document.getElementById('statCuadro').textContent = users.filter(u => u.role === 'Personal de Cuadro' || u.role === 'Instructor').length;
+document.getElementById('statAlumnosUsers').textContent = users.filter(u => u.role === 'Alumno').length;
+const list = document.getElementById('usersList');
+list.innerHTML = '';
+users.forEach((u, i) => {
+let roleBadge = '', icon = 'fa-user';
+if(u.role === 'Administrador General') { roleBadge = 'bg-admin'; icon = 'fa-user-shield'; }
+else if(u.role === 'Instructor') { roleBadge = 'bg-cuadro'; icon = 'fa-chalkboard-teacher'; }
+else if(u.role === 'Personal de Cuadro') { roleBadge = 'bg-cuadro'; icon = 'fa-user-tie'; }
+else if(u.role === 'Rescatista') { roleBadge = 'bg-rescatista'; icon = 'fa-first-aid'; }
+else if(u.role === 'Alumno') { roleBadge = 'bg-alumno'; icon = 'fa-user-graduate'; }
+const isMainAdmin = u.user === 'admin';
+list.innerHTML += `<div class="user-card">
+<div class="user-card-info">
+<div class="user-card-avatar"><i class="fas ${icon}"></i></div>
+<div class="user-card-details">
+<h4>${u.name}</h4>
+<p><i class="fas fa-user-tag"></i> ${u.user} • <span class="badge-status ${roleBadge}">${u.role}</span></p>
+</div>
+</div>
+<div style="display: flex; gap: 8px;">
+<button class="btn-action btn-comms" style="padding: 6px 12px; font-size: 0.8rem;" onclick="startDirectChat('${u.user}')"><i class="fas fa-comment"></i> MENSAJE</button>
+${!isMainAdmin ? `<button class="btn-action btn-danger" style="padding: 6px 12px; font-size: 0.8rem;" onclick="deleteUser(${i})"><i class="fas fa-trash"></i></button>` : '<span style="color: var(--text-muted); font-size: 0.8rem;">Principal</span>'}
+</div>
+</div>`;
+});
+}
+function filterUsers(query) {
+document.querySelectorAll('.user-card').forEach(card => {
+card.style.display = card.innerText.toLowerCase().includes(query.toLowerCase()) ? 'flex' : 'none';
+});
+}
+function openUserModal() {
+['u_nombre','u_usuario','u_password'].forEach(id => document.getElementById(id).value = '');
+document.getElementById('u_rol').value = '';
+document.getElementById('modalUsuario').classList.add('active');
+}
+function saveUsuario() {
+const nombre = document.getElementById('u_nombre').value.trim();
+const usuario = document.getElementById('u_usuario').value.trim().toLowerCase();
+const password = document.getElementById('u_password').value;
+const rol = document.getElementById('u_rol').value;
+if(!nombre || !usuario || !password || !rol) { alert('Todos los campos son obligatorios'); return; }
+if(db.users.find(u => u.user === usuario)) { alert('Usuario ya existe'); return; }
+db.users.push({ user: usuario, pass: password, role: rol, name: nombre, fechaCreacion: new Date().toISOString() });
+saveDB(); closeModal('modalUsuario'); renderAdmin(); alert('✓ Usuario creado');
+}
+function deleteUser(index) {
+const user = db.users[index];
+if(user.user === 'admin') { alert('No se puede eliminar'); return; }
+if(confirm(`¿Eliminar a "${user.user}"?`)) {
+db.users.splice(index, 1);
+saveDB(); renderAdmin();
+}
+}
+// COMUNICACIONES
+function renderComunicaciones() {
+renderCommsList();
+if(currentChatTarget) {
+renderChatMessages();
+}
+}
+function switchCommsTab(tab, btn) {
+currentCommsTab = tab;
+document.querySelectorAll('.comms-tab').forEach(t => t.classList.remove('active'));
+if(btn) btn.classList.add('active');
+currentChatTarget = null;
+document.getElementById('commsChatTitle').textContent = 'Seleccione una conversación';
+document.getElementById('commsChatSubtitle').textContent = 'Elija un contacto o grupo';
+document.getElementById('commsInputArea').style.display = 'none';
+document.getElementById('commsMessages').innerHTML = `<div class="comms-empty"><i class="fas fa-paper-plane"></i><h3>SAR-FAB COMUNICACIONES</h3><p>Sistema de mensajería interna</p></div>`;
+renderCommsList();
+}
+function renderCommsList() {
+const list = document.getElementById('commsList');
+list.innerHTML = '';
+if(currentCommsTab === 'directos') {
+// Mostrar otros usuarios para mensajes directos
+const others = db.users.filter(u => u.user !== currentUser.user);
+if(others.length === 0) {
+list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px;">No hay otros usuarios</p>';
+return;
+}
+others.forEach(u => {
+const lastMsg = getLastDirectMessage(u.user);
+const unread = getUnreadCount(u.user, 'direct');
+const isActive = currentChatTarget && currentChatTarget.type === 'direct' && currentChatTarget.user === u.user;
+let icon = 'fa-user';
+let avatarClass = '';
+if(u.role === 'Administrador General') { icon = 'fa-user-shield'; avatarClass = 'style="background: linear-gradient(135deg, var(--rescue-orange), #ff8c42); color: #000;"'; }
+else if(u.role === 'Instructor') { icon = 'fa-chalkboard-teacher'; avatarClass = 'style="background: linear-gradient(135deg, var(--coyote), #a09080); color: #000;"'; }
+else if(u.role === 'Alumno') { icon = 'fa-user-graduate'; avatarClass = 'style="background: linear-gradient(135deg, #1976d2, #2196f3); color: white;"'; }
+else if(u.role === 'Rescatista') { icon = 'fa-first-aid'; avatarClass = 'style="background: linear-gradient(135deg, var(--tactical-green), #4a5f38); color: white;"'; }
+list.innerHTML += `<div class="comms-item ${isActive ? 'active' : ''}" onclick="openDirectChat('${u.user}')">
+<div class="comms-item-avatar" ${avatarClass}><i class="fas ${icon}"></i></div>
+<div class="comms-item-info">
+<div class="comms-item-name">${u.name} <span class="comms-item-time">${lastMsg ? formatTime(lastMsg.timestamp) : ''}</span></div>
+<div class="comms-item-preview">${u.role} • ${lastMsg ? escapeHtml(lastMsg.text).substring(0, 40) : 'Sin mensajes'}</div>
+</div>
+${unread > 0 ? `<span class="comms-unread">${unread}</span>` : ''}
+</div>`;
+});
+} else if(currentCommsTab === 'grupo') {
+const unread = getUnreadCount('grupo-general', 'group');
+const lastMsg = getLastGroupMessage();
+const isActive = currentChatTarget && currentChatTarget.type === 'group';
+list.innerHTML += `<div class="comms-item ${isActive ? 'active' : ''}" onclick="openGroupChat()">
+<div class="comms-item-avatar group"><i class="fas fa-users"></i></div>
+<div class="comms-item-info">
+<div class="comms-item-name">🏢 Grupo General SAR-FAB <span class="comms-item-time">${lastMsg ? formatTime(lastMsg.timestamp) : ''}</span></div>
+<div class="comms-item-preview">Todos los integrantes • ${lastMsg ? escapeHtml(lastMsg.text).substring(0, 40) : 'Sin mensajes'}</div>
+</div>
+${unread > 0 ? `<span class="comms-unread">${unread}</span>` : ''}
+</div>`;
+// Grupos por rol
+['Instructor', 'Alumno', 'Rescatista', 'Administrador General'].forEach(rol => {
+const usersInRole = db.users.filter(u => u.role === rol);
+if(usersInRole.length === 0) return;
+const groupId = 'grupo-' + rol.toLowerCase().replace(/\s/g, '-');
+const groupUnread = getUnreadCount(groupId, 'group');
+const groupLastMsg = getLastGroupMessage(groupId);
+const groupActive = currentChatTarget && currentChatTarget.type === 'group' && currentChatTarget.groupId === groupId;
+list.innerHTML += `<div class="comms-item ${groupActive ? 'active' : ''}" onclick="openGroupChat('${groupId}', '${rol}')">
+<div class="comms-item-avatar group"><i class="fas fa-user-friends"></i></div>
+<div class="comms-item-info">
+<div class="comms-item-name">${rol}s <span class="comms-item-time">${groupLastMsg ? formatTime(groupLastMsg.timestamp) : ''}</span></div>
+<div class="comms-item-preview">${usersInRole.length} miembros • ${groupLastMsg ? escapeHtml(groupLastMsg.text).substring(0, 35) : 'Sin mensajes'}</div>
+</div>
+${groupUnread > 0 ? `<span class="comms-unread">${groupUnread}</span>` : ''}
+</div>`;
+});
+} else if(currentCommsTab === 'anuncios') {
+const anuncios = db.messages.filter(m => m.type === 'announcement').sort((a, b) => b.timestamp - a.timestamp);
+if(anuncios.length === 0) {
+list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 30px;"><i class="fas fa-bullhorn" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>Sin anuncios</p>';
+return;
+}
+anuncios.forEach(a => {
+const isActive = currentChatTarget && currentChatTarget.type === 'announcement' && currentChatTarget.id === a.id;
+list.innerHTML += `<div class="comms-item ${isActive ? 'active' : ''}" onclick="openAnnouncementDetail('${a.id}')">
+<div class="comms-item-avatar announcement"><i class="fas fa-bullhorn"></i></div>
+<div class="comms-item-info">
+<div class="comms-item-name">${a.title || 'Anuncio'} <span class="comms-item-time">${formatTime(a.timestamp)}</span></div>
+<div class="comms-item-preview">${escapeHtml(a.text).substring(0, 50)}</div>
+</div>
+</div>`;
+});
+}
+}
+function openDirectChat(userKey) {
+const user = db.users.find(u => u.user === userKey);
+if(!user) return;
+currentChatTarget = { type: 'direct', user: userKey };
+document.getElementById('commsChatTitle').textContent = user.name;
+document.getElementById('commsChatSubtitle').innerHTML = `<span class="online-indicator"></span>${user.role} • En línea`;
+document.getElementById('commsInputArea').style.display = 'flex';
+markAsRead(userKey, 'direct');
+renderChatMessages();
+renderCommsList();
+}
+function startDirectChat(userKey) {
+showSection('comunicaciones');
+switchCommsTab('directos', document.querySelector('.comms-tab'));
+setTimeout(() => openDirectChat(userKey), 100);
+}
+function openGroupChat(groupId, groupName) {
+groupId = groupId || 'grupo-general';
+groupName = groupName || 'Todos los integrantes';
+currentChatTarget = { type: 'group', groupId };
+document.getElementById('commsChatTitle').textContent = groupName === 'Todos los integrantes' ? '🏢 Grupo General SAR-FAB' : groupName + 's';
+document.getElementById('commsChatSubtitle').textContent = `${db.users.length} miembros`;
+document.getElementById('commsInputArea').style.display = 'flex';
+markAsRead(groupId, 'group');
+renderChatMessages();
+renderCommsList();
+}
+function openAnnouncementDetail(id) {
+const anuncio = db.messages.find(m => m.id === id);
+if(!anuncio) return;
+currentChatTarget = { type: 'announcement', id };
+document.getElementById('commsChatTitle').textContent = anuncio.title || 'Anuncio';
+document.getElementById('commsChatSubtitle').textContent = `Por ${anuncio.senderName} • ${anuncio.priority || 'Normal'}`;
+document.getElementById('commsInputArea').style.display = 'none';
+renderChatMessages();
+renderCommsList();
+}
+function renderChatMessages() {
+const container = document.getElementById('commsMessages');
+container.innerHTML = '';
+if(!currentChatTarget) return;
+let messages = [];
+if(currentChatTarget.type === 'direct') {
+messages = db.messages.filter(m => m.type === 'direct' && ((m.from === currentUser.user && m.to === currentChatTarget.user) || (m.from === currentChatTarget.user && m.to === currentUser.user)));
+} else if(currentChatTarget.type === 'group') {
+messages = db.messages.filter(m => m.type === 'group' && m.groupId === currentChatTarget.groupId);
+} else if(currentChatTarget.type === 'announcement') {
+messages = db.messages.filter(m => m.id === currentChatTarget.id);
+}
+messages.sort((a, b) => a.timestamp - b.timestamp);
+if(messages.length === 0) {
+container.innerHTML = `<div class="comms-empty"><i class="fas fa-comment-dots"></i><h3>Sin mensajes</h3><p>Inicie la conversación</p></div>`;
+return;
+}
+let lastDate = '';
+messages.forEach(m => {
+const msgDate = new Date(m.timestamp).toLocaleDateString('es-ES');
+if(msgDate !== lastDate) {
+container.innerHTML += `<div style="text-align: center; color: var(--text-muted); font-size: 0.75rem; font-family: 'Share Tech Mono', monospace; padding: 10px 0;">— ${msgDate} —</div>`;
+lastDate = msgDate;
+}
+const isSent = m.from === currentUser.user;
+const isAnnouncement = m.type === 'announcement';
+if(isAnnouncement) {
+const priorityIcon = m.priority === 'urgente' ? '🚨' : m.priority === 'importante' ? '⚠️' : '📋';
+container.innerHTML += `<div class="msg-bubble announcement">
+<div class="msg-title">${priorityIcon} ${escapeHtml(m.title || 'ANUNCIO')}</div>
+<div class="msg-sender"><i class="fas fa-user-shield"></i> ${m.senderName} • ${m.senderRole}</div>
+<div class="msg-text">${escapeHtml(m.text).replace(/\n/g, '<br>')}</div>
+<div class="msg-time">${formatTime(m.timestamp)} • ${m.dirigido || 'Todos'}</div>
+</div>`;
+} else {
+container.innerHTML += `<div class="msg-bubble ${isSent ? 'sent' : 'received'}">
+${!isSent ? `<div class="msg-sender">${m.senderName}</div>` : ''}
+<div class="msg-text">${escapeHtml(m.text).replace(/\n/g, '<br>')}</div>
+<div class="msg-time">${formatTime(m.timestamp)}</div>
+</div>`;
+}
+});
+container.scrollTop = container.scrollHeight;
+}
+function sendMessage() {
+const input = document.getElementById('commsInput');
+const text = input.value.trim();
+if(!text || !currentChatTarget) return;
+const msg = {
+id: Date.now().toString() + '_' + Math.random().toString(36).substr(2, 5),
+from: currentUser.user,
+senderName: currentUser.name,
+senderRole: currentUser.role,
+timestamp: Date.now(),
+text: text
+};
+if(currentChatTarget.type === 'direct') {
+msg.type = 'direct';
+msg.to = currentChatTarget.user;
+} else if(currentChatTarget.type === 'group') {
+msg.type = 'group';
+msg.groupId = currentChatTarget.groupId;
+}
+db.messages.push(msg);
+input.value = '';
+saveDB();
+renderChatMessages();
+renderCommsList();
+// Scroll
+setTimeout(() => { document.getElementById('commsMessages').scrollTop = document.getElementById('commsMessages').scrollHeight; }, 50);
+}
+function sendAnnouncement() {
+const titulo = document.getElementById('anuncio_titulo').value.trim();
+const mensaje = document.getElementById('anuncio_mensaje').value.trim();
+const prioridad = document.getElementById('anuncio_prioridad').value;
+const dirigido = document.getElementById('anuncio_dirigido').value;
+if(!titulo || !mensaje) { alert('Título y mensaje son obligatorios'); return; }
+const dirigidoText = { 'todos': 'Todos los integrantes', 'instructores': 'Solo Instructores', 'alumnos': 'Solo Alumnos', 'rescatistas': 'Solo Rescatistas', 'administradores': 'Solo Administradores' }[dirigido];
+const msg = {
+id: Date.now().toString(),
+type: 'announcement',
+from: currentUser.user,
+senderName: currentUser.name,
+senderRole: currentUser.role,
+timestamp: Date.now(),
+title: titulo,
+text: mensaje,
+priority: prioridad,
+dirigido: dirigidoText,
+dirigidoCode: dirigido
+};
+db.messages.push(msg);
+saveDB();
+closeModal('modalAnuncio');
+renderCommsList();
+showNotification('📢 Anuncio publicado', titulo);
+}
+function openNewAnnouncement() {
+document.getElementById('anuncio_titulo').value = '';
+document.getElementById('anuncio_mensaje').value = '';
+document.getElementById('anuncio_prioridad').value = 'normal';
+document.getElementById('anuncio_dirigido').value = 'todos';
+document.getElementById('modalAnuncio').classList.add('active');
+}
+function handleCommsKey(e) {
+if(e.key === 'Enter' && !e.shiftKey) {
+e.preventDefault();
+sendMessage();
+}
+}
+function clearCurrentChat() {
+if(!currentChatTarget) return;
+if(!confirm('¿Eliminar esta conversación?')) return;
+if(currentChatTarget.type === 'direct') {
+db.messages = db.messages.filter(m => !(m.type === 'direct' && ((m.from === currentUser.user && m.to === currentChatTarget.user) || (m.from === currentChatTarget.user && m.to === currentUser.user))));
+} else if(currentChatTarget.type === 'group') {
+db.messages = db.messages.filter(m => !(m.type === 'group' && m.groupId === currentChatTarget.groupId));
+} else if(currentChatTarget.type === 'announcement') {
+db.messages = db.messages.filter(m => m.id !== currentChatTarget.id);
+}
+currentChatTarget = null;
+document.getElementById('commsChatTitle').textContent = 'Seleccione una conversación';
+document.getElementById('commsChatSubtitle').textContent = 'Elija un contacto';
+document.getElementById('commsInputArea').style.display = 'none';
+document.getElementById('commsMessages').innerHTML = `<div class="comms-empty"><i class="fas fa-paper-plane"></i><h3>SAR-FAB COMUNICACIONES</h3><p>Seleccione una conversación</p></div>`;
+saveDB();
+renderCommsList();
+}
+function filterCommsContacts(query) {
+const items = document.querySelectorAll('.comms-item');
+items.forEach(item => {
+item.style.display = item.innerText.toLowerCase().includes(query.toLowerCase()) ? 'flex' : 'none';
+});
+}
+function getLastDirectMessage(otherUser) {
+const msgs = db.messages.filter(m => m.type === 'direct' && ((m.from === currentUser.user && m.to === otherUser) || (m.from === otherUser && m.to === currentUser.user)));
+return msgs.length > 0 ? msgs[msgs.length - 1] : null;
+}
+function getLastGroupMessage(groupId) {
+groupId = groupId || 'grupo-general';
+const msgs = db.messages.filter(m => m.type === 'group' && m.groupId === groupId);
+return msgs.length > 0 ? msgs[msgs.length - 1] : null;
+}
+function getUnreadCount(targetId, type) {
+return db.messages.filter(m => {
+if(m.from === currentUser.user) return false;
+if(type === 'direct' && m.type === 'direct' && m.to === currentUser.user && m.from === targetId) {
+return !m.readBy || !m.readBy.includes(currentUser.user);
+}
+if(type === 'group' && m.type === 'group' && m.groupId === targetId) {
+return !m.readBy || !m.readBy.includes(currentUser.user);
+}
+return false;
+}).length;
+}
+function markAsRead(targetId, type) {
+db.messages.forEach(m => {
+if(m.from === currentUser.user) return;
+if(type === 'direct' && m.type === 'direct' && m.to === currentUser.user && m.from === targetId) {
+if(!m.readBy) m.readBy = [];
+if(!m.readBy.includes(currentUser.user)) m.readBy.push(currentUser.user);
+}
+if(type === 'group' && m.type === 'group' && m.groupId === targetId) {
+if(!m.readBy) m.readBy = [];
+if(!m.readBy.includes(currentUser.user)) m.readBy.push(currentUser.user);
+}
+});
+saveDB();
+}
+function updateCommsBadge() {
+if(!currentUser) return;
+const totalUnread = db.messages.filter(m => {
+if(m.from === currentUser.user) return false;
+if(m.type === 'direct' && m.to === currentUser.user) {
+return !m.readBy || !m.readBy.includes(currentUser.user);
+}
+if(m.type === 'group') {
+return !m.readBy || !m.readBy.includes(currentUser.user);
+}
+if(m.type === 'announcement') {
+return !m.readBy || !m.readBy.includes(currentUser.user);
+}
+return false;
+}).length;
+const badge = document.getElementById('commsBadge');
+if(totalUnread > 0) {
+badge.textContent = totalUnread > 99 ? '99+' : totalUnread;
+badge.style.display = 'inline-block';
+} else {
+badge.style.display = 'none';
+}
+document.getElementById('statMensajes').textContent = db.messages.filter(m => m.type !== 'announcement').length;
+document.getElementById('statAnuncios').textContent = db.messages.filter(m => m.type === 'announcement').length;
+}
+function showNotification(title, text) {
+const notif = document.createElement('div');
+notif.className = 'new-msg-notification';
+notif.innerHTML = `<h4><i class="fas fa-bell"></i> ${title}</h4><p>${escapeHtml(text)}</p><div class="notif-time">${new Date().toLocaleTimeString('es-ES')}</div>`;
+document.body.appendChild(notif);
+setTimeout(() => {
+notif.style.animation = 'slideInRight 0.4s ease reverse';
+setTimeout(() => notif.remove(), 400);
+}, 4000);
+}
+function formatTime(ts) {
+const d = new Date(ts);
+const now = new Date();
+const diff = now - d;
+if(diff < 60000) return 'Ahora';
+if(diff < 3600000) return Math.floor(diff/60000) + ' min';
+if(diff < 86400000 && d.getDate() === now.getDate()) return d.toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
+if(diff < 172800000) return 'Ayer';
+return d.toLocaleDateString('es-ES', {day:'2-digit', month:'2-digit'});
+}
+function escapeHtml(text) {
+if(!text) return '';
+const div = document.createElement('div');
+div.textContent = text;
+return div.innerHTML;
+}
+function updateStats() {
+document.getElementById('statAlumnos').innerText = db.alumnos.length;
+document.getElementById('statRescatistas').innerText = db.rescatistas.length;
+document.getElementById('statMilitares').innerText = db.militares.length;
+document.getElementById('statInventario').innerText = (db.inventario || []).length;
+if(document.getElementById('statUsers')) {
+document.getElementById('statUsers').innerText = (db.users || []).length;
+document.getElementById('statAdmins').innerText = db.users.filter(u => u.role === 'Administrador General').length;
+document.getElementById('statCuadro').innerText = db.users.filter(u => u.role === 'Personal de Cuadro' || u.role === 'Instructor').length;
+document.getElementById('statAlumnosUsers').innerText = db.users.filter(u => u.role === 'Alumno').length;
+}
+}
+// Verificar mensajes nuevos periódicamente
+setInterval(() => {
+if(currentUser) {
+updateCommsBadge();
+}
+}, 3000);
+document.addEventListener('keydown', (e) => { if(e.key === 'Enter' && !document.getElementById('loginScreen').classList.contains('hidden')) handleLogin(); });
+// Inicializar
+ensureDefaultUsers();
+</script>
+</body>
+</html>
